@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E4D64">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Ribera · Encuesta clima y selva · Iquitos 2027</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230E4D64%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22none%22 stroke=%22%23F4A259%22 stroke-width=%224%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+<style>
+:root{
+  --river:#0E4D64; --river-2:#137C8B; --river-3:#5FB3B3; --deep:#0A2E3B;
+  --achiote:#E4572E; --mango:#F4A259; --leaf:#5E9E6E; --leaf-2:#A7C957;
+  --sand:#F7F2E8; --sand-2:#EFE6D4; --paper:#FFFDF8; --ink:#1B2A30; --ink-2:#4B5D63; --ink-3:#8A9A9E;
+  --line:#E3D9C6; --ok:#2E8B57; --warn:#E9A23B; --err:#C8412B; --err-bg:#FDEDE8;
+  --r:18px; --r-s:12px; --sh:0 10px 30px -12px rgba(14,77,100,.28); --sh-s:0 2px 10px -4px rgba(14,77,100,.22);
+  --f-d:'Fraunces',Georgia,serif; --f-b:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif; --f-m:'JetBrains Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.56,.64,1);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scroll-padding-top:96px;scroll-padding-bottom:140px}
+html,body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--f-b);font-size:16px;line-height:1.45}
+body{min-height:100dvh;overscroll-behavior-y:contain}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+svg.i{width:1.2em;height:1.2em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.2em}
+.mono{font-family:var(--f-m)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,var(--deep),var(--river));color:#fff;padding:calc(env(safe-area-inset-top,0px) + 10px) 0 10px;box-shadow:0 6px 24px -14px rgba(0,0,0,.6)}
+.top .wrap{display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.brand-mark{width:36px;height:36px;border-radius:11px;background:conic-gradient(from 200deg,var(--achiote),var(--mango),var(--leaf-2),var(--river-3),var(--achiote));display:grid;place-items:center;box-shadow:inset 0 0 0 3px rgba(255,255,255,.18)}
+.brand-mark span{width:16px;height:16px;border-radius:50%;background:var(--deep);box-shadow:0 0 0 3px rgba(255,255,255,.55)}
+.brand h1{font-family:var(--f-d);font-weight:800;font-size:1.15rem;margin:0;letter-spacing:.2px;line-height:1.1}
+.brand small{display:block;opacity:.75;font-size:.72rem;font-weight:600;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.12);font-size:.74rem;font-weight:700;white-space:nowrap}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--leaf-2);box-shadow:0 0 0 0 rgba(167,201,87,.7);animation:ping 2s infinite}
+.pill.off .dot{background:var(--mango);animation:none}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(167,201,87,.6)}70%{box-shadow:0 0 0 8px rgba(167,201,87,0)}100%{box-shadow:0 0 0 0 rgba(167,201,87,0)}}
+.icon-btn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff;transition:transform .15s,background .2s;position:relative}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn .badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--achiote);font-size:.66rem;font-weight:800;display:grid;place-items:center;padding:0 4px}
+.progress{height:4px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden;margin-top:10px}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mango),var(--achiote));border-radius:4px;transition:width .6s var(--ease)}
+
+/* ---------- screens & transitions ---------- */
+main{padding:18px 0 calc(110px + var(--safe-b))}
+.screen{display:none}
+.screen.active{display:block;animation:screenIn .5s var(--ease) both}
+.screen.active.back{animation-name:screenBack}
+@keyframes screenIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes screenBack{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+::view-transition-old(root){animation:.28s var(--ease) both vtOut}
+::view-transition-new(root){animation:.42s var(--ease) both vtIn}
+@keyframes vtOut{to{opacity:0;transform:scale(.985)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(10px)}}
+.stagger>*{animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---------- cards & ui ---------- */
+.card{background:var(--paper);border-radius:var(--r);box-shadow:var(--sh-s);padding:18px;margin-bottom:14px;border:1px solid rgba(227,217,198,.6)}
+.hero{position:relative;overflow:hidden;border-radius:24px;color:#fff;background:radial-gradient(120% 140% at 0% 0%,var(--river-2) 0%,var(--river) 45%,var(--deep) 100%);padding:22px 20px 92px;box-shadow:var(--sh);margin-bottom:16px}
+.hero h2{font-family:var(--f-d);font-weight:800;font-size:1.75rem;line-height:1.08;margin:6px 0 8px;letter-spacing:-.3px}
+.hero p{margin:0;opacity:.85;font-size:.92rem;max-width:34ch}
+.hero .kicker{font-size:.72rem;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--mango)}
+.hero .waves{position:absolute;left:0;right:0;bottom:-2px;height:96px;pointer-events:none}
+.hero .leaf{position:absolute;right:6px;top:4px;width:118px;height:118px;opacity:.95}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.grid2{grid-template-columns:1fr}}
+.big-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;text-align:left;padding:18px;border-radius:var(--r);background:var(--paper);box-shadow:var(--sh-s);border:1px solid rgba(227,217,198,.7);transition:transform .2s var(--ease),box-shadow .2s}
+.big-card:active{transform:scale(.98)}
+.big-card:hover{box-shadow:var(--sh)}
+.big-card .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:1.25rem;margin-bottom:6px}
+.big-card h3{margin:0;font-family:var(--f-d);font-size:1.2rem;font-weight:700}
+.big-card p{margin:0;color:var(--ink-2);font-size:.86rem}
+.big-card .go{margin-top:8px;display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.86rem;color:var(--river)}
+.big-card::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:var(--sand-2);opacity:.7;transition:transform .5s var(--ease)}
+.big-card:hover::after{transform:scale(1.25)}
+.big-card>*{position:relative;z-index:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:var(--sand-2);font-size:.78rem;font-weight:700;color:var(--ink-2)}
+.chip.ok{background:#E3F1E6;color:var(--ok)}.chip.warn{background:#FCEFD9;color:#9A6512}.chip.err{background:var(--err-bg);color:var(--err)}.chip.blue{background:#DDEFF1;color:var(--river)}
+.sec-title{font-family:var(--f-d);font-weight:700;font-size:1.05rem;margin:22px 4px 10px;display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:14px;font-weight:800;font-size:.95rem;transition:transform .15s,box-shadow .2s,background .2s,opacity .2s;user-select:none}
+.btn:active{transform:scale(.97)}
+.btn-p{background:var(--achiote);color:#fff;box-shadow:0 8px 20px -10px rgba(228,87,46,.9)}
+.btn-r{background:var(--river);color:#fff;box-shadow:0 8px 20px -10px rgba(14,77,100,.9)}
+.btn-g{background:var(--sand-2);color:var(--ink)}
+.btn-o{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn-d{background:var(--err-bg);color:var(--err)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn-block{width:100%}
+.row{display:flex;gap:10px;align-items:center}
+.row.wrap-ok{flex-wrap:wrap}
+.muted{color:var(--ink-3)}
+.small{font-size:.82rem}
+.banner{display:flex;gap:12px;align-items:center;padding:14px;border-radius:var(--r);background:#FFF4E3;border:1px dashed var(--mango);margin-bottom:14px;animation:rise .5s var(--ease) both}
+.banner .ic{width:40px;height:40px;border-radius:12px;background:var(--mango);color:#fff;display:grid;place-items:center;flex:none}
+.banner b{display:block}
+.meter{height:10px;border-radius:6px;background:var(--sand-2);overflow:hidden}
+.meter>i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--river-2),var(--river));width:0;transition:width 1s var(--ease)}
+.meter.alt>i{background:linear-gradient(90deg,var(--mango),var(--achiote))}
+
+/* ---------- forms ---------- */
+label.f{display:block;font-weight:700;font-size:.86rem;margin:12px 0 6px;color:var(--ink-2)}
+.inp{width:100%;padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;transition:border-color .2s,box-shadow .2s;outline:none}
+.inp:focus{border-color:var(--river-2);box-shadow:0 0 0 4px rgba(19,124,139,.15)}
+textarea.inp{min-height:86px;resize:vertical}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;background:var(--sand-2);padding:5px;border-radius:14px}
+.seg button{padding:11px 6px;border-radius:10px;font-weight:700;font-size:.86rem;color:var(--ink-2);transition:all .25s var(--ease)}
+.seg button.on{background:var(--river);color:#fff;box-shadow:var(--sh-s)}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:var(--sand);margin-top:10px}
+.toggle b{display:block;font-size:.9rem}.toggle small{color:var(--ink-3);font-size:.78rem}
+.sw{position:relative;width:52px;height:30px;border-radius:15px;background:#cfc6b4;transition:background .25s;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .3s var(--spring)}
+.sw.on{background:var(--leaf)}.sw.on::after{transform:translateX(22px)}
+
+/* ---------- question cards ---------- */
+.sec-head{display:flex;gap:14px;align-items:center;margin:4px 2px 16px}
+.sec-letter{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,var(--river-2),var(--river));color:#fff;font-family:var(--f-d);font-weight:800;font-size:1.9rem;display:grid;place-items:center;box-shadow:var(--sh);flex:none}
+.sec-head h2{margin:0;font-family:var(--f-d);font-size:1.35rem;line-height:1.15}
+.sec-head small{color:var(--ink-3);font-weight:700}
+.q{position:relative;transition:opacity .35s,transform .35s var(--ease),max-height .45s var(--ease),margin .35s,padding .35s;max-height:4000px}
+.q.hid{opacity:0;transform:scale(.97);max-height:0;margin:0;padding-top:0;padding-bottom:0;overflow:hidden;border-width:0}
+.q-top{display:flex;gap:10px;align-items:flex-start}
+.qcode{font-family:var(--f-m);font-weight:700;font-size:.78rem;padding:4px 8px;border-radius:8px;background:var(--deep);color:#fff;flex:none;margin-top:2px}
+.qtext{font-weight:700;font-size:1.02rem;line-height:1.4}
+.qhint{display:flex;gap:8px;margin:10px 0 2px;padding:9px 11px;border-radius:10px;background:#EEF6F4;color:var(--river);font-size:.82rem;font-weight:600}
+.q.done .qcode{background:var(--leaf)}
+.q.err{border-color:var(--err);box-shadow:0 0 0 3px rgba(200,65,43,.15);animation:shake .45s}
+.q .errmsg{display:none;margin-top:10px;color:var(--err);font-weight:700;font-size:.84rem}
+.q.err .errmsg{display:flex;gap:6px;align-items:center}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;transition:all .22s var(--ease);position:relative;overflow:hidden}
+.opt:active{transform:scale(.985)}
+.opt .mk{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink-3);flex:none;display:grid;place-items:center;transition:all .25s var(--spring)}
+.opt.multi .mk{border-radius:7px}
+.opt .mk svg{width:14px;height:14px;stroke:#fff;stroke-width:3.2;opacity:0;transform:scale(.3);transition:all .25s var(--spring)}
+.opt .t{flex:1;font-weight:600;font-size:.94rem}
+.opt .cd{font-family:var(--f-m);font-size:.74rem;color:var(--ink-3);font-weight:700}
+.opt .tag{font-size:.66rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:3px 6px;border-radius:6px;background:var(--sand-2);color:var(--ink-2)}
+.opt .tag.goto{background:#FCEFD9;color:#9A6512}
+.opt.noread{border-style:dashed;background:var(--sand)}
+.opt.on{border-color:var(--river);background:#EAF5F5}
+.opt.on .mk{background:var(--river);border-color:var(--river)}
+.opt.on .mk svg{opacity:1;transform:none}
+.opt.on .t{color:var(--deep)}
+.opt.dis{opacity:.4;pointer-events:none}
+.opt .rip{position:absolute;border-radius:50%;background:rgba(19,124,139,.25);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.other{margin:2px 0 0 34px;display:none}
+.other.show{display:block;animation:rise .35s var(--ease)}
+.num{display:flex;align-items:center;gap:10px;margin-top:12px}
+.num input{width:120px;text-align:center;font-family:var(--f-m);font-size:1.4rem;font-weight:700;padding:10px}
+.num button{width:46px;height:46px;border-radius:14px;background:var(--sand-2);font-size:1.4rem;font-weight:800;display:grid;place-items:center;transition:transform .15s}
+.num button:active{transform:scale(.9)}
+.num .u{color:var(--ink-3);font-weight:700}
+.scale{display:grid;grid-template-columns:repeat(11,1fr);gap:5px;margin-top:14px}
+.scale button{aspect-ratio:1;border-radius:11px;font-family:var(--f-m);font-weight:700;background:var(--sand-2);transition:all .25s var(--spring);font-size:.92rem}
+.scale button.on{background:var(--achiote);color:#fff;transform:scale(1.12);box-shadow:0 8px 16px -8px rgba(228,87,46,.9)}
+.scale-l{display:flex;justify-content:space-between;font-size:.74rem;color:var(--ink-3);font-weight:700;margin-top:8px}
+.mx{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.mx-row{padding:12px;border-radius:14px;background:var(--sand);transition:background .3s}
+.mx-row.done{background:#EAF5F0}
+.mx-row .rt{font-weight:700;font-size:.9rem;margin-bottom:9px;display:flex;gap:8px}
+.mx-row .rt i{font-style:normal;font-family:var(--f-m);color:var(--river);font-weight:700}
+.mx-opts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.mx-opts button{padding:9px 4px;border-radius:10px;background:#fff;border:2px solid var(--line);font-size:.76rem;font-weight:700;line-height:1.15;transition:all .22s var(--ease)}
+.mx-opts button.ns{border-style:dashed;color:var(--ink-3)}
+.mx-opts button.on{background:var(--river);border-color:var(--river);color:#fff;transform:translateY(-2px)}
+.counter{font-family:var(--f-m);font-size:.78rem;font-weight:700;color:var(--river)}
+
+/* ---------- bottom nav ---------- */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 0 calc(12px + var(--safe-b));background:linear-gradient(180deg,rgba(247,242,232,0),var(--sand) 30%);pointer-events:none}
+.bnav .wrap{display:flex;gap:10px;pointer-events:auto}
+.bnav .btn{flex:1;padding:15px}
+.bnav .btn-g{flex:0 0 auto}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + var(--safe-b));z-index:40;display:flex;gap:4px;padding:6px;border-radius:22px;background:rgba(10,46,59,.94);backdrop-filter:blur(10px);box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 14px;border-radius:16px;color:rgba(255,255,255,.62);font-size:.68rem;font-weight:800;transition:all .25s var(--ease)}
+.tabbar button svg{width:21px;height:21px}
+.tabbar button.on{background:rgba(255,255,255,.12);color:#fff}
+.tabbar button.on svg{color:var(--mango)}
+
+/* ---------- recorder ---------- */
+.rec{border-radius:22px;padding:16px;background:linear-gradient(160deg,var(--deep),var(--river));color:#fff;box-shadow:var(--sh);position:relative;overflow:hidden}
+.rec.sticky{position:sticky;top:76px;z-index:20}
+.rec-main{display:flex;align-items:center;gap:16px}
+.rec-btn{position:relative;width:72px;height:72px;flex:none}
+.rec-btn .rings{position:absolute;inset:-34px;pointer-events:none;opacity:0;transition:opacity .3s}
+.rec.on .rec-btn .rings{opacity:1}
+.rec-btn button{position:absolute;inset:0;border-radius:50%;background:var(--achiote);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(228,87,46,.9);transition:transform .25s var(--spring),border-radius .3s}
+.rec-btn button svg{width:30px;height:30px}
+.rec.on .rec-btn button{border-radius:22px;transform:scale(.88)}
+.rec-info{flex:1;min-width:0}
+.rec-time{font-family:var(--f-m);font-size:1.7rem;font-weight:700;letter-spacing:1px}
+.rec-state{font-size:.75rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;opacity:.8;display:flex;align-items:center;gap:6px}
+.rec-state .d{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.5}
+.rec.on .rec-state .d{background:var(--achiote);opacity:1;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.rec canvas{width:100%;height:46px;display:block;margin-top:10px}
+.rec-ctl{display:flex;gap:8px;margin-top:10px}
+.rec-ctl button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-weight:800;font-size:.84rem;transition:background .2s,transform .15s}
+.rec-ctl button:active{transform:scale(.96)}
+.rec-ctl button[disabled]{opacity:.35;pointer-events:none}
+.media-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.media-item{position:relative;border-radius:14px;overflow:hidden;background:var(--sand-2);animation:rise .4s var(--ease) both}
+.media-item img{width:100%;height:120px;object-fit:cover;display:block}
+.media-item.audio{grid-column:1/-1;padding:10px;display:flex;align-items:center;gap:10px;background:#EAF5F5}
+.media-item.audio audio{flex:1;height:36px;min-width:0}
+.media-item .del{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:10px;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center}
+.media-item.audio .del{position:static;background:var(--err-bg);color:var(--err)}
+.media-item .cap{font-size:.72rem;font-weight:700;padding:6px 8px;color:var(--ink-2)}
+.fab{position:fixed;right:16px;bottom:calc(92px + var(--safe-b));z-index:41;width:60px;height:60px;border-radius:20px;background:var(--deep);color:#fff;display:grid;place-items:center;box-shadow:0 14px 28px -10px rgba(10,46,59,.8);transition:transform .25s var(--spring)}
+.fab:active{transform:scale(.9)}
+.fab.live{background:var(--achiote);animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(228,87,46,.55)}70%{box-shadow:0 0 0 16px rgba(228,87,46,0)}100%{box-shadow:0 0 0 0 rgba(228,87,46,0)}}
+
+/* ---------- sheet / modal / toast ---------- */
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(10,46,59,.5);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;max-height:88dvh;overflow:auto;background:var(--sand);border-radius:26px 26px 0 0;padding:10px 0 calc(20px + var(--safe-b));transform:translateY(105%);transition:transform .45s var(--ease);box-shadow:0 -20px 40px -20px rgba(0,0,0,.4)}
+.sheet.show{transform:none}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.modal{position:fixed;left:50%;top:50%;z-index:70;width:min(92vw,440px);transform:translate(-50%,-46%) scale(.94);opacity:0;pointer-events:none;background:var(--paper);border-radius:24px;padding:22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);transition:all .35s var(--spring)}
+.modal.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+.modal h3{font-family:var(--f-d);margin:0 0 8px;font-size:1.3rem}
+.modal p{margin:0 0 18px;color:var(--ink-2)}
+.modal .anim{width:110px;height:110px;margin:-6px auto 4px}
+.toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-b));z-index:80;transform:translate(-50%,30px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--deep);color:#fff;font-weight:700;font-size:.9rem;box-shadow:var(--sh);transition:all .4s var(--spring);pointer-events:none;max-width:90vw;display:flex;gap:8px;align-items:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.cam{position:fixed;inset:0;z-index:90;background:#000;display:none;flex-direction:column}
+.cam.show{display:flex;animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0}}
+.cam video,.cam img{flex:1;width:100%;object-fit:contain;background:#000;min-height:0}
+.cam .bar{display:flex;align-items:center;justify-content:space-around;padding:18px 16px calc(18px + var(--safe-b));background:#000}
+.cam .shutter{width:76px;height:76px;border-radius:50%;border:5px solid #fff;background:var(--achiote);transition:transform .15s}
+.cam .shutter:active{transform:scale(.88)}
+.cam .cb{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center}
+.flash{position:fixed;inset:0;background:#fff;z-index:95;opacity:0;pointer-events:none}
+.flash.go{animation:flash .35s}
+@keyframes flash{0%{opacity:.9}100%{opacity:0}}
+
+/* ---------- records / progress ---------- */
+.rec-card{display:flex;gap:12px;align-items:center}
+.rec-card .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none}
+.rec-card .meta{flex:1;min-width:0}
+.rec-card .meta b{display:block;font-family:var(--f-m);font-size:.86rem}
+.rec-card .meta span{display:block;font-size:.8rem;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbl{width:100%;border-collapse:collapse;font-size:.84rem}
+.tbl th{background:var(--river);color:#fff;font-weight:800;padding:8px;text-align:center}
+.tbl th:first-child{text-align:left;border-radius:10px 0 0 0}.tbl th:last-child{border-radius:0 10px 0 0}
+.tbl td{padding:8px;border-bottom:1px solid var(--line);text-align:center}
+.tbl td:first-child{text-align:left;font-weight:700}
+.stat{padding:14px;border-radius:16px;background:var(--paper);box-shadow:var(--sh-s)}
+.stat b{display:block;font-family:var(--f-d);font-size:1.9rem;font-weight:800;color:var(--river);line-height:1}
+.stat span{font-size:.78rem;font-weight:700;color:var(--ink-3)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.actor{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:14px;border-radius:16px;border:2px solid var(--line);background:#fff;margin-bottom:8px;transition:all .25s var(--ease)}
+.actor .ic{width:42px;height:42px;border-radius:13px;background:var(--sand-2);color:var(--river);display:grid;place-items:center;flex:none;transition:all .25s}
+.actor b{display:block}.actor small{color:var(--ink-3);font-size:.8rem}
+.actor.on{border-color:var(--river);background:#EAF5F5}
+.actor.on .ic{background:var(--river);color:#fff}
+.block{padding:0;overflow:hidden}
+.block-h{display:flex;align-items:center;gap:12px;width:100%;padding:16px 18px;text-align:left}
+.block-h .n{width:34px;height:34px;border-radius:11px;background:var(--sand-2);display:grid;place-items:center;font-family:var(--f-m);font-weight:700;color:var(--river);flex:none}
+.block-h b{flex:1;font-size:.98rem}
+.block-h .chev{transition:transform .35s var(--ease)}
+.block.open .block-h .chev{transform:rotate(90deg)}
+.block-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.block.open .block-b{grid-template-rows:1fr}
+.block-b>div{overflow:hidden}
+.iq{padding:14px 18px;border-top:1px solid var(--line)}
+.iq .qt{display:flex;gap:10px;font-weight:700;font-size:.95rem}
+.iq .qt .mono{color:var(--river);flex:none}
+.iq textarea{margin-top:10px;min-height:70px}
+.iq .tools{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.mark{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:8px;background:#FCEFD9;color:#9A6512;font-family:var(--f-m);font-size:.74rem;font-weight:700;animation:rise .35s var(--spring)}
+.sbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border-radius:10px;background:var(--sand-2);font-weight:800;font-size:.8rem;transition:transform .15s}
+.sbtn:active{transform:scale(.95)}
+.empty{text-align:center;padding:30px 10px;color:var(--ink-3)}
+.empty .anim{width:130px;height:130px;margin:0 auto}
+.success{text-align:center;padding:24px 8px}
+.success .anim{width:170px;height:170px;margin:0 auto}
+.success h2{font-family:var(--f-d);font-size:1.7rem;margin:4px 0 6px}
+.consent-txt{font-size:1.02rem;line-height:1.6;padding:16px;border-left:4px solid var(--mango);background:#FFF8EC;border-radius:0 14px 14px 0;font-style:italic}
+.gps{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--sand);margin-top:8px}
+.gps .ic{width:38px;height:38px;border-radius:12px;background:var(--river);color:#fff;display:grid;place-items:center;flex:none}
+.gps.ok .ic{background:var(--leaf)}
+.spin{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.district-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.district-cards button{padding:14px 8px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:.86rem;transition:all .25s var(--ease)}
+.district-cards button small{display:block;font-weight:600;color:var(--ink-3);font-size:.7rem;margin-top:2px}
+.district-cards button.on{border-color:var(--achiote);background:#FDEEE8;color:var(--achiote);transform:translateY(-2px)}
+details.ans{margin-top:8px}
+details.ans summary{cursor:pointer;font-weight:800;color:var(--river)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.8rem;margin-top:8px}
+.kv b{font-family:var(--f-m)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand" data-act="home">
+      <div class="brand-mark"><span></span></div>
+      <div style="min-width:0"><h1>Ribera</h1><small id="topSub">Clima, selva y desarrollo · Iquitos y Yurimaguas</small></div>
+    </div>
+    <span class="pill" id="net"><span class="dot"></span><span>En línea</span></span>
+    <button class="icon-btn" data-act="sync" title="Enviar pendientes" id="syncBtn"><svg class="i"><use href="#i-upload"/></svg><span class="badge" id="pendBadge" hidden>0</span></button>
+  </div>
+  <div class="wrap"><div class="progress" id="topProg" hidden><i></i></div></div>
+</header>
+
+<main class="wrap" id="app">
+
+  <!-- ============ INICIO ============ -->
+  <section class="screen active" id="s-home">
+    <div class="hero">
+      <div class="kicker">Investigación · Loreto 2027</div>
+      <h2>¿Cómo se vive<br>el clima en la selva?</h2>
+      <p>Encuesta a hogares y entrevistas a actores clave en Belén, San Juan Bautista y Yurimaguas.</p>
+      <div class="leaf" id="lotLeaf"></div>
+      <div class="waves" id="lotWaves"></div>
+    </div>
+    <div id="draftBanner"></div>
+    <div class="grid2 stagger">
+      <button class="big-card" style="--i:0" data-act="newSurvey">
+        <div class="ic" style="background:linear-gradient(135deg,var(--achiote),var(--mango))"><svg class="i"><use href="#i-clipboard"/></svg></div>
+        <h3>Encuesta</h3><p>Personas de 18 años o más · 10 a 12 minutos · secciones A a F</p>
+        <span class="go">Comenzar <svg class="i"><use href="#i-right"/></svg></span>
+      </button>
+      <button class="big-card" style="--i:1" data-act="newInterview">
+        <div class="ic" style="background:linear-gradient(135deg,var(--river-2),var(--river))"><svg class="i"><use href="#i-mic"/></svg></div>
+        <h3>Entrevista</h3><p>Personal de salud, agentes comunitarios, líderes y pobladores · 45 a 60 min</p>
+        <span class="go">Comenzar <svg class="i"><use href="#i-right"/></svg></span>
+      </button>
+    </div>
+    <div class="sec-title"><svg class="i"><use href="#i-chart"/></svg>Avance de la muestra</div>
+    <div class="card" id="homeProgress"></div>
+    <div class="chips stagger" style="margin-top:6px">
+      <span class="chip" style="--i:0"><svg class="i"><use href="#i-shield"/></svg>Consentimiento informado</span>
+      <span class="chip" style="--i:1"><svg class="i"><use href="#i-camera"/></svg>Audio y fotos solo si autoriza</span>
+      <span class="chip" style="--i:2"><svg class="i"><use href="#i-wifioff"/></svg>Sin señal: se guarda y se envía después</span>
+    </div>
+  </section>
+
+  <!-- ============ ENCUESTA: CONTROL ============ -->
+  <section class="screen" id="s-control">
+    <div class="sec-head"><div class="sec-letter">0</div><div><small>Antes de empezar</small><h2>Datos de control</h2></div></div>
+    <div class="card stagger">
+      <div style="--i:0"><label class="f">Número de encuesta</label><div class="inp mono" id="cNum" style="background:var(--sand)">—</div></div>
+      <div style="--i:1"><label class="f">Nombre del encuestador</label><input class="inp" id="cEnc" placeholder="Nombre y apellido"></div>
+      <div style="--i:2"><label class="f">Distrito</label><div class="district-cards" id="cDist"></div></div>
+      <div style="--i:3"><label class="f">Barrio, asentamiento humano o comunidad</label><input class="inp" id="cBarrio" placeholder="Ej.: AAHH Santa Rosa"></div>
+      <div style="--i:4"><label class="f">Zona de la vivienda</label><div class="seg" id="cZona"><button data-v="1">Urbana</button><button data-v="2">Rural</button><button data-v="3">Periurbana</button></div></div>
+      <div style="--i:5"><label class="f">Ubicación</label>
+        <div class="gps" id="cGps"><div class="ic"><svg class="i"><use href="#i-pin"/></svg></div><div style="flex:1"><b id="gpsTxt">Sin ubicación</b><div class="small muted" id="gpsSub">Toque para capturar el GPS</div></div><button class="sbtn" data-act="gps">Capturar</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ENCUESTA: CONSENTIMIENTO ============ -->
+  <section class="screen" id="s-consent">
+    <div class="sec-head"><div class="sec-letter" style="background:linear-gradient(135deg,var(--mango),var(--achiote))"><svg class="i" style="width:28px;height:28px"><use href="#i-shield"/></svg></div><div><small>Lea en voz alta</small><h2>Presentación y consentimiento</h2></div></div>
+    <div class="card">
+      <div class="consent-txt" id="consentTxt"></div>
+      <div class="toggle" data-tg="audio"><div><b>Autoriza grabar audio</b><small>Solo notas de voz del encuestador o de la respuesta</small></div><span class="sw" id="tgAudio"></span></div>
+      <div class="toggle" data-tg="foto"><div><b>Autoriza tomar fotos de la vivienda</b><small>Sin personas ni rostros</small></div><span class="sw" id="tgFoto"></span></div>
+    </div>
+  </section>
+
+  <!-- ============ ENCUESTA: SECCIÓN ============ -->
+  <section class="screen" id="s-section"><div id="secHead"></div><div id="secBody"></div></section>
+
+  <!-- ============ ENCUESTA: CIERRE ============ -->
+  <section class="screen" id="s-close">
+    <div class="sec-head"><div class="sec-letter" style="background:linear-gradient(135deg,var(--leaf),var(--river-2))"><svg class="i" style="width:28px;height:28px"><use href="#i-check"/></svg></div><div><small>Último paso</small><h2>Cierre de la encuesta</h2></div></div>
+    <div class="stats" id="closeStats"></div>
+    <div class="card">
+      <b>Fotos y audios del registro</b>
+      <div class="row wrap-ok" style="margin-top:10px">
+        <button class="sbtn" data-act="photo" id="closePhoto"><svg class="i"><use href="#i-camera"/></svg>Foto de la vivienda</button>
+        <button class="sbtn" data-act="openDock"><svg class="i"><use href="#i-mic"/></svg>Nota de voz</button>
+      </div>
+      <div class="media-list" id="closeMedia"></div>
+      <label class="f">Observaciones del encuestador</label>
+      <textarea class="inp" id="closeObs" placeholder="Incidencias, contexto, dudas de la persona…"></textarea>
+    </div>
+  </section>
+
+  <!-- ============ ENTREVISTA: SETUP ============ -->
+  <section class="screen" id="s-iset">
+    <div class="sec-head"><div class="sec-letter"><svg class="i" style="width:28px;height:28px"><use href="#i-users"/></svg></div><div><small>Entrevista a profundidad</small><h2>¿A quién entrevista?</h2></div></div>
+    <div id="actorList" class="stagger"></div>
+    <div class="card">
+      <label class="f">Distrito</label><div class="district-cards" id="iDist"></div>
+      <label class="f">Zona</label><div class="seg" id="iZona"><button data-v="1">Urbana</button><button data-v="2">Rural</button><button data-v="3">Periurbana</button></div>
+      <label class="f">Institución u organización</label><input class="inp" id="iInst" placeholder="Ej.: Puesto de salud Belén, junta vecinal…">
+      <label class="f">Cargo o rol</label><input class="inp" id="iCargo" placeholder="Ej.: obstetra, teniente gobernador…">
+      <label class="f">Entrevistador(a)</label><input class="inp" id="iEnc">
+      <p class="small muted">No registre el nombre de la persona entrevistada.</p>
+    </div>
+  </section>
+
+  <!-- ============ ENTREVISTA: CONSENTIMIENTO ============ -->
+  <section class="screen" id="s-icons">
+    <div class="sec-head"><div class="sec-letter" style="background:linear-gradient(135deg,var(--mango),var(--achiote))"><svg class="i" style="width:28px;height:28px"><use href="#i-shield"/></svg></div><div><small>Lea en voz alta</small><h2>Consentimiento</h2></div></div>
+    <div class="card">
+      <div class="consent-txt" id="iConsentTxt"></div>
+      <div class="toggle" data-itg="participa"><div><b>Acepta participar</b><small>Obligatorio para continuar</small></div><span class="sw" id="itgP"></span></div>
+      <div class="toggle" data-itg="audio"><div><b>Autoriza grabar el audio</b><small>Se usará solo para transcribir</small></div><span class="sw" id="itgA"></span></div>
+      <div class="toggle" data-itg="foto"><div><b>Autoriza tomar fotografías</b><small>Del lugar o de la actividad, no de su rostro salvo que lo permita</small></div><span class="sw" id="itgF"></span></div>
+    </div>
+  </section>
+
+  <!-- ============ ENTREVISTA: GUÍA ============ -->
+  <section class="screen" id="s-iguide">
+    <div id="iRecWrap"></div>
+    <div class="row" style="margin:14px 2px 6px;justify-content:space-between"><b id="iGuideTitle" style="font-family:var(--f-d);font-size:1.15rem"></b><button class="sbtn" data-act="photo" id="iPhotoBtn"><svg class="i"><use href="#i-camera"/></svg>Foto</button></div>
+    <div id="iBlocks"></div>
+    <div class="card"><b>Archivos de la entrevista</b><div class="media-list" id="iMedia"></div>
+      <label class="f">Observaciones del entrevistador</label><textarea class="inp" id="iObs" placeholder="Clima de la entrevista, interrupciones, temas emergentes…"></textarea></div>
+  </section>
+
+  <!-- ============ ÉXITO ============ -->
+  <section class="screen" id="s-done">
+    <div class="success"><div class="anim" id="lotCheck"></div><h2 id="doneTitle">¡Registro guardado!</h2><p class="muted" id="doneSub"></p>
+      <div class="row" style="justify-content:center;margin-top:18px;flex-wrap:wrap"><button class="btn btn-p" id="doneAgain"><svg class="i"><use href="#i-plus"/></svg>Otro registro igual</button><button class="btn btn-g" data-act="home"><svg class="i"><use href="#i-home"/></svg>Inicio</button></div>
+    </div>
+  </section>
+
+  <!-- ============ REGISTROS ============ -->
+  <section class="screen" id="s-records">
+    <div class="sec-head"><div class="sec-letter"><svg class="i" style="width:28px;height:28px"><use href="#i-list"/></svg></div><div><small>En este equipo</small><h2>Registros</h2></div></div>
+    <div class="card">
+      <div class="row wrap-ok">
+        <button class="sbtn" data-act="csvS"><svg class="i"><use href="#i-download"/></svg>CSV encuestas</button>
+        <button class="sbtn" data-act="csvI"><svg class="i"><use href="#i-download"/></svg>CSV entrevistas</button>
+        <button class="sbtn" data-act="zip"><svg class="i"><use href="#i-archive"/></svg>ZIP con audios y fotos</button>
+        <button class="sbtn" data-act="sync"><svg class="i"><use href="#i-upload"/></svg>Enviar pendientes</button>
+      </div>
+      <div class="seg" id="recFilter" style="margin-top:12px"><button data-v="all" class="on">Todos</button><button data-v="encuesta">Encuestas</button><button data-v="entrevista">Entrevistas</button><button data-v="pend">Pendientes</button></div>
+    </div>
+    <div id="recList"></div>
+  </section>
+
+  <!-- ============ AVANCE ============ -->
+  <section class="screen" id="s-progress">
+    <div class="sec-head"><div class="sec-letter"><svg class="i" style="width:28px;height:28px"><use href="#i-chart"/></svg></div><div><small>Muestra del estudio</small><h2>Avance</h2></div></div>
+    <div id="progBody"></div>
+  </section>
+
+  <!-- ============ AJUSTES ============ -->
+  <section class="screen" id="s-settings">
+    <div class="sec-head"><div class="sec-letter"><svg class="i" style="width:28px;height:28px"><use href="#i-sliders"/></svg></div><div><small>De este equipo</small><h2>Ajustes</h2></div></div>
+    <div class="card">
+      <label class="f">Nombre del encuestador o entrevistador</label><input class="inp" id="stEnc">
+      <label class="f">Código del equipo (iniciales, sin espacios)</label><input class="inp mono" id="stCode" maxlength="6" placeholder="Ej.: JRP">
+      <label class="f">Supervisor(a)</label><input class="inp" id="stSup">
+      <label class="f">URL de la aplicación web (Apps Script)</label><input class="inp mono" id="stUrl" placeholder="https://script.google.com/macros/s/…/exec">
+      <label class="f">Clave de envío</label><input class="inp mono" id="stKey" type="password">
+      <div class="row wrap-ok" style="margin-top:14px"><button class="btn btn-r" data-act="saveSettings"><svg class="i"><use href="#i-check"/></svg>Guardar</button><button class="btn btn-g" data-act="ping"><svg class="i"><use href="#i-upload"/></svg>Probar conexión</button></div>
+    </div>
+    <div class="card"><b>Almacenamiento</b><p class="small muted" id="stStorage">—</p><button class="btn btn-d" data-act="wipe"><svg class="i"><use href="#i-trash"/></svg>Borrar todos los datos del equipo</button></div>
+    <p class="small muted" style="text-align:center">Ribera v1.0 · Estudio clima, selva y desarrollo · Iquitos y Yurimaguas 2027</p>
+  </section>
+</main>
+
+<!-- navegación inferior -->
+<nav class="tabbar" id="tabbar">
+  <button data-tab="home" class="on"><svg class="i"><use href="#i-home"/></svg>Inicio</button>
+  <button data-tab="records"><svg class="i"><use href="#i-list"/></svg>Registros</button>
+  <button data-tab="progress"><svg class="i"><use href="#i-chart"/></svg>Avance</button>
+  <button data-tab="settings"><svg class="i"><use href="#i-sliders"/></svg>Ajustes</button>
+</nav>
+<div class="bnav" id="bnav" hidden><div class="wrap"><button class="btn btn-g" id="navBack"><svg class="i"><use href="#i-left"/></svg>Atrás</button><button class="btn btn-p" id="navNext">Siguiente<svg class="i"><use href="#i-right"/></svg></button></div></div>
+<button class="fab" id="fab" hidden data-act="openDock" title="Audio y fotos"><svg class="i" style="width:26px;height:26px"><use href="#i-mic"/></svg></button>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div class="wrap" id="sheetBody"></div></div>
+<div class="modal" id="modal"></div>
+<div class="toast" id="toast"></div>
+<div class="flash" id="flash"></div>
+<div class="cam" id="cam">
+  <video id="camVideo" playsinline muted autoplay></video><img id="camPrev" alt="" hidden>
+  <div class="bar" id="camBar"></div>
+</div>
+<input type="file" id="filePick" accept="image/*" capture="environment" hidden>
+
+<!-- iconos -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3l14 9-14 9V3z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+  <symbol id="i-wifioff" viewBox="0 0 24 24"><path d="M12 20h.01M8.5 16.43a5 5 0 0 1 7 0M2 8.82a15 15 0 0 1 4.17-2.65M10.66 5c4.01-.36 8.14.9 11.34 3.76M16.85 11.25a10 10 0 0 1 2.22 1.68M5 13a10 10 0 0 1 5.24-2.76M2 2l20 20"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5 9v12h14V9"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+  <symbol id="i-forest" viewBox="0 0 24 24"><path d="m10 10-6.16 8.1A1.2 1.2 0 0 0 4.8 20h10.4a1.2 1.2 0 0 0 .96-1.9L10 10z"/><path d="m14 6.5 2.5-3.5 5 7h-3.5M10 10l-2.7-3.6L10 3l2.7 3.4M10 20v2"/></symbol>
+</svg>
+
+<script>
+/* Cuestionario y guías de entrevista – Estudio Iquitos (fuente única para el TDR y el aplicativo) */
+(function (root) {
+  const NS = { c: 88, t: 'No sabe', noRead: true };
+  const NR = { c: 99, t: 'No responde', noRead: true };
+  const NREC = { c: 88, t: 'No recuerda', noRead: true };
+  const opts = (arr) => arr.map((t, i) => (typeof t === 'string' ? { c: i + 1, t } : t));
+  const nadaMucho = [{ c: 1, t: 'Nada' }, { c: 2, t: 'Poco' }, { c: 3, t: 'Bastante' }, { c: 4, t: 'Mucho' }, { c: 88, t: 'No sabe' }];
+
+  const SURVEY = {
+    id: 'ENC-IQT',
+    title: 'Encuesta sobre la vida en Iquitos, la selva y el cambio climático',
+    instructions: [
+      'A quién encuestar: a una persona de 18 años o más que viva en la vivienda. Alterne entre hombres y mujeres para que la muestra no tenga solo a quienes suelen estar en casa.',
+      'La encuesta no debería durar más de 10 a 12 minutos; si la persona se cansa, las respuestas pierden valor.',
+      'Lea cada pregunta tal como está escrita, sin cambiar palabras ni dar su opinión. Si la persona no entiende, repita la pregunta; no la explique con ejemplos propios.',
+      'En las tablas, lea primero la pregunta y las opciones de respuesta, y luego cada fila una por una.',
+      'Las opciones marcadas con No sabe no se leen en voz alta; solo se marcan si la persona responde así por su cuenta.',
+      'Marque una sola opción. La única pregunta que admite dos respuestas es C3, y lo indica. La flecha (→) indica a qué pregunta debe saltar.',
+      'Códigos fijos en toda la encuesta: 88 = No sabe, 99 = No responde.',
+      'En las preguntas abiertas, anote la respuesta con las palabras de la persona.'
+    ],
+    consent: 'Buenos días / buenas tardes. Estamos haciendo una encuesta para conocer cómo es vivir en Iquitos y sus alrededores, qué piensan las personas sobre la selva y los cambios en el clima, y qué oportunidades ven para la economía de la zona. No hay respuestas buenas ni malas: nos interesa su opinión. Responder es voluntario y toma unos 12 minutos. Sus respuestas son confidenciales: no anotaremos su nombre y la información solo se usará de forma agrupada. Si no quiere responder alguna pregunta, puede pasarla, y puede terminar cuando quiera. ¿Está de acuerdo en responder?',
+    sections: [
+      {
+        id: 'A', title: 'Datos personales', icon: 'person', questions: [
+          { id: 'A1', type: 'number', text: '¿Cuántos años cumplidos tiene?', unit: 'años', min: 0, max: 110,
+            hint: 'Si tiene menos de 18 años, agradezca y pida hablar con otra persona del hogar de 18 años o más.' },
+          { id: 'A2', type: 'single', text: 'Sexo', hint: 'Lo registra el encuestador; si tiene dudas, pregunte: «¿Con qué género se identifica?».',
+            options: [{ c: 1, t: 'Mujer' }, { c: 2, t: 'Hombre' }, { c: 3, t: 'Otro', other: true }] },
+          { id: 'A3', type: 'single', text: '¿En qué distrito vive?',
+            options: opts(['Belén', 'San Juan Bautista', 'Yurimaguas']) },
+          { id: 'A4', type: 'number', text: '¿Cuántos años lleva viviendo en su barrio, asentamiento humano o comunidad?', unit: 'años', min: 0, max: 110,
+            hint: 'Si vive aquí desde que nació, anote su edad. Si es menos de un año, anote 0: la encuesta se cierra (mínimo 1 año).' },
+          { id: 'A5', type: 'single', text: 'Por sus costumbres y sus antepasados, ¿usted se considera…?', hint: 'Leer las opciones.',
+            options: opts(['Indígena u originario(a) de la Amazonía', 'Quechua', 'Afroperuano(a), negro(a) o mulato(a)', 'Mestizo(a)', 'Blanco(a)', { c: 6, t: 'Otro', other: true }, NS, NR]) },
+          { id: 'A6', type: 'single', text: 'Actualmente, ¿usted es…?', hint: 'Leer las opciones.',
+            options: opts(['Soltero(a)', 'Conviviente', 'Casado(a)', 'Separado(a) o divorciado(a)', 'Viudo(a)']) },
+          { id: 'A7', type: 'number', text: 'Contándose usted, ¿cuántas personas viven habitualmente en su hogar, es decir, comparten la vivienda?', unit: 'personas', min: 1, max: 40 },
+          { id: 'A7_1', label: 'A7.1', type: 'number', text: '¿Cuántos hombres viven en su casa?', min: 0, max: 40 },
+          { id: 'A7_2', label: 'A7.2', type: 'number', text: '¿Cuántas mujeres viven en su casa?', min: 0, max: 40 },
+          { id: 'A7_3', label: 'A7.3', type: 'number', text: '¿Cuántas niñas y niños hasta 17 años viven en su casa?', min: 0, max: 40 },
+          { id: 'A7_4', label: 'A7.4', type: 'number', text: '¿Cuántos jóvenes de 18 a 29 años viven en su casa?', min: 0, max: 40 },
+          { id: 'A7_5', label: 'A7.5', type: 'number', text: '¿Cuántos adultos de 30 a 60 años viven en su casa?', min: 0, max: 40 },
+          { id: 'A7_6', label: 'A7.6', type: 'number', text: '¿Cuántos adultos mayores de más de 60 años viven en su casa?', min: 0, max: 40 }
+        ]
+      },
+      {
+        id: 'B', title: 'Situación económica del hogar', icon: 'home', questions: [
+          { id: 'B1', type: 'single', text: '¿Cuál es el último nivel de estudios que terminó o al que llegó?',
+            options: opts(['Sin estudios', 'Primaria incompleta', 'Primaria completa', 'Secundaria incompleta', 'Secundaria completa', 'Superior técnica incompleta', 'Superior técnica completa', 'Superior universitaria incompleta', 'Superior universitaria completa']) },
+          { id: 'B2', type: 'single', text: '¿Cuál es su actividad o trabajo principal?', hint: 'Si tiene más de un trabajo, marque el que le da más ingresos. Si no trabaja, marque su situación.',
+            options: opts(['Agricultura (chacra)', 'Pesca o crianza de peces', 'Madera u otros productos del bosque', 'Comercio (bodega, mercado, venta ambulante)', 'Transporte (motocarro, bote, colectivo)', 'Construcción', 'Otros servicios (restaurante, turismo, reparaciones, trabajo del hogar remunerado)', 'Empleado(a) público(a) (docente, salud, municipalidad u otro)', { c: 9, t: 'Otro', other: true }, { c: 10, t: 'No trabaja', other: true, otherLabel: 'Situación (estudiante, ama de casa, jubilado…)' }]) },
+          { id: 'B3', type: 'single', text: 'La vivienda donde vive, ¿es…?', hint: 'Leer las opciones.',
+            options: opts(['Propia y ya pagada', 'Propia, pero la sigue pagando', 'Alquilada', 'Prestada por familiares u otras personas', { c: 5, t: 'Otra', other: true }]) },
+          { id: 'B4', type: 'single', text: 'Pensando en lo que ganan todos los miembros de su hogar, ¿cuál de estas frases describe mejor su situación?', hint: 'Leer las opciones.',
+            options: opts(['Nos es muy difícil cubrir los gastos del mes', 'Nos es difícil cubrir los gastos del mes', 'Nos alcanza para cubrir los gastos del mes', 'Nos alcanza para cubrir los gastos y podemos ahorrar', NS]) }
+        ]
+      },
+      {
+        id: 'C', title: 'Vida en Iquitos y relación con la selva', icon: 'forest', questions: [
+          { id: 'C1', type: 'single', text: 'En general, ¿cuánto le gusta vivir en Iquitos y sus alrededores?', hint: 'Leer las opciones.',
+            options: opts(['No me gusta nada', 'Me gusta poco', 'Ni me gusta ni me disgusta', 'Me gusta bastante', 'Me gusta mucho']) },
+          { id: 'C2', type: 'matrix', text: 'Ahora le voy a mencionar algunas cosas de la vida en Iquitos. Para cada una, dígame si hace que le guste menos vivir aquí, si no influye o si hace que le guste más.',
+            colHeader: 'Aspecto',
+            cols: [{ c: 1, t: 'Le gusta menos' }, { c: 2, t: 'No influye' }, { c: 3, t: 'Le gusta más' }, { c: 88, t: 'No sabe' }],
+            rows: [
+              { id: 'a', t: 'La cercanía a los ríos, las quebradas, las cochas y el bosque' },
+              { id: 'b', t: 'Los alimentos de la zona (pescado, frutos y otros)' },
+              { id: 'c', t: 'El clima' },
+              { id: 'd', t: 'La tranquilidad o el ritmo de vida' },
+              { id: 'e', t: 'La cercanía a familiares, amigos y vecinos' },
+              { id: 'f', t: 'Las oportunidades de trabajo' },
+              { id: 'g', t: 'Los servicios de agua, desagüe y luz' }] },
+          { id: 'C3', type: 'multi', max: 2, text: 'Para usted, ¿qué significa vivir en la selva? Le voy a leer algunas frases; dígame las dos que más se acerquen a lo que piensa.', hint: 'Leer las opciones. Marque una o dos respuestas.',
+            options: opts(['Disfrutar del río, las quebradas y las cochas', 'Tener alimentos frescos (pescado, frutos, animales del monte)', 'Vivir cerca de la familia, los amigos y los vecinos', 'Compartir con otros lo que da el bosque y el río', 'Vivir con más tranquilidad', 'Vivir con más dificultades (calor, zancudos, aislamiento)', 'No significa nada especial para mí', { c: 8, t: 'Otro', other: true }]) }
+        ]
+      },
+      {
+        id: 'D', title: 'Cambios en el clima', icon: 'cloud', questions: [
+          { id: 'D1', type: 'single', text: 'Pensando en Iquitos y sus alrededores, ¿ha notado algún cambio en el clima durante los últimos diez años (o desde que vive aquí, si llegó después)?',
+            options: [{ c: 1, t: 'Sí' }, { c: 2, t: 'No' }, NS] },
+          { id: 'D2', type: 'matrix', text: 'Le voy a mencionar algunos posibles cambios. Para cada uno, dígame si en los últimos diez años (o desde que vive aquí) ahora hay menos que antes, igual que antes o más que antes.',
+            colHeader: 'Cambio',
+            cols: [{ c: 1, t: 'Menos que antes' }, { c: 2, t: 'Igual que antes' }, { c: 3, t: 'Más que antes' }, { c: 88, t: 'No sabe' }],
+            rows: [
+              { id: 'a', t: 'Días de mucho calor o bochorno' },
+              { id: 'b', t: 'Lluvias muy fuertes' },
+              { id: 'c', t: 'Lluvias en meses en los que antes no llovía' },
+              { id: 'd', t: 'Meses con poca lluvia, en que bajan mucho los ríos, las cochas y las quebradas' },
+              { id: 'e', t: 'Inundaciones (crecientes que entran a las casas o a las chacras)' }] },
+          { id: 'D3', type: 'single', text: '¿Ha escuchado hablar del cambio climático?',
+            options: [{ c: 1, t: 'Sí' }, { c: 2, t: 'No', goto: 'D5' }, { c: 88, t: 'No sabe', noRead: true, goto: 'D5' }] },
+          { id: 'D4', type: 'single', text: 'Pensando en los cambios del clima que ha notado, ¿cuánto cree que se deben al cambio climático: nada, poco, bastante o mucho?',
+            hint: 'Solo si en D1 respondió «Sí» y en D3 respondió «Sí». En otro caso, pase a D5.',
+            showIf: (a) => a.D1 === 1 && a.D3 === 1,
+            options: opts(['Nada', 'Poco', 'Bastante', 'Mucho']) },
+          { id: 'D5', type: 'matrix', text: 'Para cada uno de los siguientes aspectos de su vida, dígame cuánto le han perjudicado los cambios en el clima: nada, poco, bastante o mucho.',
+            colHeader: 'Aspecto', cols: nadaMucho,
+            rows: [
+              { id: 'a', t: 'Su salud o la de su familia' },
+              { id: 'b', t: 'Su trabajo o sus actividades diarias' },
+              { id: 'c', t: 'Los ingresos de su hogar' },
+              { id: 'd', t: 'Conseguir pescado, frutos u otros alimentos' },
+              { id: 'e', t: 'Tener agua en su casa' },
+              { id: 'f', t: 'Su vivienda o sus cosas, por lluvias o inundaciones' }] },
+          { id: 'D6', type: 'single', text: 'Según usted, los cambios en el clima, ¿se deben a la naturaleza, a lo que hacen las personas o a ambas cosas por igual?', hint: 'Leer las opciones 1 a 5.',
+            options: opts(['Solo a la naturaleza', 'Más a la naturaleza que a las personas', 'A ambas por igual', 'Más a las personas que a la naturaleza', 'Solo a lo que hacen las personas', { c: 6, t: 'Dice que el clima no está cambiando', noRead: true }, NS]) },
+          { id: 'D7', type: 'matrix', text: 'Ahora le voy a mencionar algunas actividades. Para cada una, dígame cuánto cree que contribuye a cambiar el clima: nada, poco, bastante o mucho.',
+            colHeader: 'Actividad', cols: nadaMucho,
+            rows: [
+              { id: 'a', t: 'La tala de árboles (deforestación)' },
+              { id: 'b', t: 'La quema de bosques, chacras o pastos' },
+              { id: 'c', t: 'El humo de los motores (carros, motocarros, botes, generadores)' },
+              { id: 'd', t: 'La extracción de petróleo y gas' },
+              { id: 'e', t: 'La minería de oro (dragas, lavaderos)' },
+              { id: 'f', t: 'La basura y los desechos que se botan a los ríos' }] },
+          { id: 'D8', type: 'single', text: 'En los últimos 12 meses, ¿alguien de su hogar ha tenido dengue o malaria?',
+            hint: 'Si responde «Sí», pregunte cuál de las dos. Marque una sola opción.',
+            options: [{ c: 1, t: 'Sí, dengue' }, { c: 2, t: 'Sí, malaria' }, { c: 3, t: 'Sí, dengue y malaria' }, { c: 4, t: 'No', goto: 'E' }, { c: 88, t: 'No sabe', noRead: true, goto: 'E' }] },
+          { id: 'D9', type: 'single', text: 'La última vez que alguien de su hogar tuvo dengue o malaria, ¿dónde se atendió?',
+            hint: 'Solo si en D8 respondió 1, 2 o 3. No lea las opciones. Marque una sola respuesta.',
+            showIf: (a) => [1, 2, 3].includes(a.D8),
+            options: opts(['En un establecimiento de salud del Minsa (puesto, centro de salud u hospital)', 'En EsSalud, una clínica o un consultorio particular', 'En una farmacia o botica', 'Con un curandero o con medicina tradicional', 'En casa, sin atención', { c: 6, t: 'Otro', other: true }, NREC]) }
+        ]
+      },
+      {
+        id: 'E', title: 'Protección de la selva y participación', icon: 'leaf', questions: [
+          { id: 'E1', type: 'scale', min: 0, max: 10, minLabel: 'Nada importante', maxLabel: 'Lo más importante',
+            text: 'En una escala de 0 a 10, donde 0 significa «nada importante» y 10 «lo más importante», ¿qué tan importante es para usted proteger la selva de Iquitos y sus alrededores?' },
+          { id: 'E2', type: 'single', text: 'A veces proteger la selva puede chocar con otras necesidades, como crear empleos, producir alimentos o construir casas y carreteras. Cuando eso pasa, ¿qué debería ser más importante?',
+            options: opts(['Proteger la selva, siempre', 'Proteger la selva, en la mayoría de los casos', 'Ambas cosas por igual', 'Las otras necesidades, en la mayoría de los casos', 'Las otras necesidades, siempre', 'Depende de la situación', NS]) },
+          { id: 'E3', type: 'single', text: '¿Alguna vez lo han invitado a una reunión, taller o consulta para decidir cómo cuidar la selva, es decir, el agua, el bosque, los suelos, las restingas o el aire?',
+            options: [{ c: 1, t: 'Nunca', goto: 'F' }, { c: 2, t: 'Una vez' }, { c: 3, t: 'De 2 a 3 veces' }, { c: 4, t: 'Más de 3 veces' }, { c: 88, t: 'No recuerda', noRead: true, goto: 'F' }] },
+          { id: 'E4', type: 'single', text: 'La última vez que lo invitaron, ¿quién lo invitó?', hint: 'No lea las opciones. Marque una sola respuesta.',
+            showIf: (a) => [2, 3, 4].includes(a.E3),
+            options: opts(['La municipalidad', 'El Gobierno Regional', 'Una entidad del gobierno nacional (ministerio u otra)', 'Una ONG', 'Una organización comunal o indígena', { c: 6, t: 'Otro', other: true }, NREC]) }
+        ]
+      },
+      {
+        id: 'F', title: 'Problemas y oportunidades económicas', icon: 'trend', questions: [
+          { id: 'F1', type: 'single', text: 'En su opinión, ¿cuál es el problema más importante de Iquitos y sus alrededores en este momento?',
+            options: opts(['Falta de agua potable o de desagüe', 'El costo de la luz', 'El costo de los alimentos', 'El costo del transporte', 'Enfermedades como el dengue y la malaria', 'La corrupción', 'Las autoridades no atienden los reclamos («nos pelotean»)', 'La inseguridad o la delincuencia', 'La falta de trabajo', 'La contaminación o la basura', { c: 11, t: 'Otro', other: true }, NS]) },
+          { id: 'F2', type: 'single', text: 'En los próximos diez años, ¿cree que las oportunidades de trabajo en Iquitos y sus alrededores serán peores, iguales o mejores que ahora?', hint: 'Si dice «peores» o «mejores», pregunte: «¿Mucho o algo?».',
+            options: opts(['Mucho peores', 'Algo peores', 'Iguales', 'Algo mejores', 'Mucho mejores']) },
+          { id: 'F3', type: 'matrix', text: 'Para cada una de las siguientes actividades, dígame cuánto cree que podría dar trabajo e ingresos en Iquitos y sus alrededores en los próximos diez años: nada, poco, bastante o mucho.',
+            colHeader: 'Actividad', cols: nadaMucho,
+            rows: [
+              { id: 'a', t: 'El turismo (de naturaleza, cultural, gastronómico, vivencial o científico)' },
+              { id: 'b', t: 'El cultivo de frutas y productos amazónicos (copoazú, cocona, camu camu, ungurahui)' },
+              { id: 'c', t: 'La crianza de peces (piscigranjas)' },
+              { id: 'd', t: 'Las plantas medicinales y otros productos del bosque que no son madera' },
+              { id: 'e', t: 'Recibir pagos o beneficios por conservar el bosque' },
+              { id: 'f', t: 'El petróleo y el gas' },
+              { id: 'g', t: 'La minería de oro' }] }
+        ]
+      }
+    ]
+  };
+
+  /* Guía de entrevista: bloque común (parte B del documento) + módulos por tipo de actor */
+  const INTERVIEW = {
+    id: 'ENT-IQT',
+    title: 'Guía de entrevista a profundidad',
+    intro: 'Guía de preguntas abiertas. El entrevistador puede cambiar el orden y repreguntar; lo importante es escuchar cómo las personas explican los temas con sus propias palabras.',
+    actors: [
+      { id: 'SAL', t: 'Personal de salud', d: 'Jefe(a) o personal del establecimiento de salud (médico, obstetra, enfermero, técnico)' },
+      { id: 'ACS', t: 'Agente comunitario de salud', d: 'Agentes comunitarios y promotores de salud del barrio o comunidad' },
+      { id: 'LID', t: 'Líder o autoridad comunal', d: 'Teniente gobernador, apu, presidente de AAHH, junta vecinal u organización de base' },
+      { id: 'POB', t: 'Poblador o pobladora', d: 'Persona de la comunidad con conocimiento del territorio' }
+    ],
+    blocks: [
+      { id: 'G1', t: 'La Amazonía y el clima global', actors: 'ALL', q: [
+        ['1.1', '¿Cómo percibe el papel de la Amazonía en el clima del mundo?']] },
+      { id: 'G2', t: 'Cambios en el clima', actors: 'ALL', q: [
+        ['2.1', '¿Qué cambios ha observado en su entorno?'],
+        ['2.2', '¿Cómo le afectan estos cambios en su vida cotidiana?'],
+        ['2.3', '¿A qué atribuye estos cambios?'],
+        ['2.4', '¿Qué actividades de las personas cree que cambian el clima? ¿Por qué?']] },
+      { id: 'G3', t: 'Quién decide sobre la selva (colonialismo verde)', actors: 'ALL', q: [
+        ['3.1', '¿Quién decide cómo se protege la selva?'],
+        ['3.2', '¿Qué participación tienen las comunidades locales en esas decisiones?'],
+        ['3.3', '¿Cómo se reparten los costos y los beneficios de la conservación?'],
+        ['3.4', '¿Cree que la desigualdad dificulta la protección del ambiente?'],
+        ['3.5', 'Si es así, ¿de qué manera la dificulta?'],
+        ['3.6', 'Cuando proteger la selva choca con otras necesidades, como crear empleos, producir alimentos o construir casas y carreteras, ¿qué debería ser más importante? ¿Por qué?']] },
+      { id: 'G4', t: 'Problemas y oportunidades de Iquitos', actors: 'ALL', q: [
+        ['4.1', '¿Cuáles considera que son los principales problemas de Iquitos hoy?'],
+        ['4.2', '¿Qué oportunidades ve para el desarrollo económico de Iquitos y su entorno?'],
+        ['4.3', '¿Qué opina de actividades como la minería, el turismo y otras?'],
+        ['4.4', '¿Qué beneficios y qué riesgos asocia con cada una de estas actividades?'],
+        ['4.5', '¿En qué condiciones cree que el turismo podría generar ingresos y empleo sin dañar el ambiente?']] },
+      { id: 'M5', t: 'Clima y salud (módulo para el personal de salud)', actors: ['SAL'], q: [
+        ['5.1', '¿Qué cambios ha observado en los últimos años en las enfermedades que atiende, como dengue, malaria, leptospirosis, diarreas o golpes de calor?'],
+        ['5.2', '¿En qué épocas del año aumentan las atenciones? ¿Cómo se relacionan con las lluvias, las crecientes o la vaciante?'],
+        ['5.3', '¿Qué grupos de la población son los más afectados y por qué?'],
+        ['5.4', '¿Con qué recursos cuenta el establecimiento para responder (personal, insumos, vigilancia, brigadas)? ¿Qué le falta?'],
+        ['5.5', '¿Cómo coordina con la comunidad, con los agentes comunitarios de salud y con la municipalidad?'],
+        ['5.6', '¿Qué haría falta para que los servicios de salud se adapten mejor a estos cambios?']] },
+      { id: 'M6', t: 'Salud en la comunidad (módulo para agentes comunitarios)', actors: ['ACS'], q: [
+        ['6.1', '¿Cuáles son sus funciones y cómo llega a las familias?'],
+        ['6.2', '¿Qué cambios en la salud de las familias relaciona con el clima (calor, zancudos, inundaciones, falta de agua)?'],
+        ['6.3', '¿Qué hacen las familias para protegerse? ¿Qué les impide hacerlo?'],
+        ['6.4', '¿Qué apoyo recibe del establecimiento de salud y de la municipalidad?'],
+        ['6.5', 'Si pudiera proponer una acción para su comunidad, ¿cuál sería?']] },
+      { id: 'M7', t: 'Organización y territorio (módulo para líderes y autoridades)', actors: ['LID'], q: [
+        ['7.1', '¿Cómo se organiza la comunidad frente a las crecientes, la vaciante o las sequías?'],
+        ['7.2', '¿Han participado en decisiones sobre el uso del bosque, el río o el territorio? ¿Cómo fue esa experiencia?'],
+        ['7.3', '¿Qué instituciones están presentes en la comunidad y cómo es la relación con ellas?'],
+        ['7.4', '¿Qué actividades económicas apoyaría la comunidad y en qué condiciones?']] }
+    ]
+  };
+
+  const TARGETS = {
+    districts: [
+      { c: 1, t: 'Belén', group: 'Iquitos (estudio)', n: 240 },
+      { c: 2, t: 'San Juan Bautista', group: 'Iquitos (estudio)', n: 240 },
+      { c: 3, t: 'Yurimaguas', group: 'Comparación', n: 220 }
+    ],
+    interviewsPerDistrict: { SAL: 3, ACS: 2, LID: 3 }
+  };
+
+  const api = { SURVEY, INTERVIEW, TARGETS };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.STUDY = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+'use strict';
+const { SURVEY, INTERVIEW, TARGETS } = window.STUDY;
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ico = (n, st = '') => `<svg class="i" style="${st}"><use href="#i-${n}"/></svg>`;
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const pad = (n) => String(n).padStart(2, '0');
+const fmtT = (s) => `${pad(Math.floor(s / 60))}:${pad(Math.floor(s % 60))}`;
+const fmtDT = (iso) => { const d = new Date(iso); return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const DIST = TARGETS.districts;
+const distName = (c) => (DIST.find((x) => x.c === +c) || {}).t || '—';
+const ZONAS = { 1: 'Urbana', 2: 'Rural', 3: 'Periurbana' };
+const vib = (p = 12) => navigator.vibrate && navigator.vibrate(p);
+
+/* ================= LOTTIE (animaciones generadas en código) ================= */
+const LOT = (() => {
+  const rgb = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255, 1]; };
+  const st = (k) => ({ a: 0, k });
+  const ease = { i: { x: 0.35, y: 1 }, o: { x: 0.6, y: 0 } }, lin = { i: { x: 1, y: 1 }, o: { x: 0, y: 0 } };
+  const kf = (frames, e = ease) => ({ a: 1, k: frames.map(([t, s], i) => (i < frames.length - 1 ? { t, s: [].concat(s), ...e } : { t, s: [].concat(s) })) });
+  const tr = (o = {}) => ({ ty: 'tr', p: o.p || st([0, 0]), a: o.a || st([0, 0]), s: o.s || st([100, 100]), r: o.r || st(0), o: o.o || st(100), sk: st(0), sa: st(0) });
+  const fill = (c, o = 100) => ({ ty: 'fl', c: st(rgb(c)), o: st(o), r: 1 });
+  const stroke = (c, w, o = 100) => ({ ty: 'st', c: st(rgb(c)), o: st(o), w: st(w), lc: 2, lj: 2 });
+  const gr = (it) => ({ ty: 'gr', it, nm: 'g' });
+  const path = (v, i, o, c) => ({ ty: 'sh', ks: st({ v, i: i || v.map(() => [0, 0]), o: o || v.map(() => [0, 0]), c: !!c }) });
+  const layer = (shapes, o = {}) => ({ ddd: 0, ind: o.ind || 1, ty: 4, nm: 'l', sr: 1, ks: { o: o.op || st(100), r: o.r || st(0), p: o.p || st([o.x ?? 100, o.y ?? 100, 0]), a: st([0, 0, 0]), s: o.s || st([100, 100, 100]) }, ao: 0, shapes, ip: o.ip ?? 0, op: o.out ?? 9999, st: o.st ?? 0, bm: 0 });
+  const comp = (w, h, op, layers) => ({ v: '5.7.4', fr: 30, ip: 0, op, w, h, nm: 'ribera', ddd: 0, assets: [], layers: layers.map((l, i) => ({ ...l, ind: i + 1 })) });
+
+  function rings(color = '#E4572E') {
+    const ring = () => gr([{ ty: 'el', p: st([0, 0]), s: st([100, 100]) }, stroke(color, 5), tr({ s: kf([[0, [40, 40]], [60, [150, 150]]], lin), o: kf([[0, 90], [60, 0]], lin) })]);
+    const L = [];
+    [0, 20, 40].forEach((s) => { L.push(layer([ring()], { st: s, ip: s, out: 60 })); if (s) L.push(layer([ring()], { st: s - 60, ip: 0, out: s })); });
+    return comp(200, 200, 60, L);
+  }
+  function check(bg = '#5E9E6E') {
+    const circle = gr([{ ty: 'el', p: st([0, 0]), s: st([120, 120]) }, fill(bg), tr({ s: kf([[0, [0, 0]], [12, [112, 112]], [18, [100, 100]]]) })]);
+    const halo = gr([{ ty: 'el', p: st([0, 0]), s: st([120, 120]) }, stroke(bg, 4), tr({ s: kf([[8, [100, 100]], [36, [160, 160]]]), o: kf([[8, 70], [36, 0]]) })]);
+    const tick = gr([path([[-26, 2], [-8, 20], [28, -18]]), { ty: 'tm', s: st(0), e: kf([[12, 0], [30, 100]]), o: st(0), m: 1 }, stroke('#FFFFFF', 11), tr()]);
+    const dots = [0, 60, 120, 180, 240, 300].map((a, k) => {
+      const r = (a * Math.PI) / 180, x = Math.cos(r) * 92, y = Math.sin(r) * 92;
+      return gr([{ ty: 'el', p: st([0, 0]), s: st([12, 12]) }, fill(['#F4A259', '#E4572E', '#A7C957'][k % 3]), tr({ p: kf([[14, [0, 0]], [34, [x, y]]]), o: kf([[14, 0], [18, 100], [38, 0]]), s: kf([[14, [40, 40]], [26, [100, 100]], [38, [20, 20]]]) })]);
+    });
+    return comp(240, 240, 60, [layer([tick], { x: 120, y: 120 }), layer([circle], { x: 120, y: 120 }), layer([halo, ...dots], { x: 120, y: 120 })]);
+  }
+  function waves() {
+    const W = 400, H = 100, lam = 200;
+    const wave = (y0, amp, color, opac, dur, phase) => {
+      const v = [], ii = [], oo = []; const c = lam / 2 * 0.3642;
+      for (let x = -lam * 2, k = 0; x <= W + lam * 2; x += lam / 2, k++) { v.push([x, y0 + (k % 2 ? amp : -amp)]); ii.push([-c, 0]); oo.push([c, 0]); }
+      v.push([W + lam * 2, H + 10]); ii.push([0, 0]); oo.push([0, 0]);
+      v.push([-lam * 2, H + 10]); ii.push([0, 0]); oo.push([0, 0]);
+      return layer([gr([path(v, ii, oo, true), fill(color, opac), tr({ p: kf([[0, [phase, 0]], [dur, [phase - lam, 0]]], lin) })])], { x: 0, y: 0 });
+    };
+    return comp(W, H, 180, [wave(62, 7, '#F7F2E8', 100, 180, 0), wave(48, 9, '#5FB3B3', 45, 90, -60), wave(36, 10, '#F4A259', 30, 60, -120)]);
+  }
+  function leaf() {
+    const v = [[0, 0], [0, -120]];
+    const shape = path(v, [[52, -34], [-50, 46]], [[-52, -34], [50, 46]], true);
+    const vein = gr([path([[0, 0], [0, -104]]), stroke('#0A2E3B', 3, 40), tr()]);
+    const g = gr([vein, gr([shape, fill('#A7C957'), tr()]), tr({ r: kf([[0, -12], [45, 10], [90, -12]]) })]);
+    const drop = gr([{ ty: 'el', p: st([0, 0]), s: st([10, 14]) }, fill('#5FB3B3'), tr({ p: kf([[20, [28, -70]], [60, [36, 40]]], { i: { x: 0.6, y: 1 }, o: { x: 0.4, y: 0 } }), o: kf([[20, 0], [26, 100], [55, 100], [60, 0]]) })]);
+    return comp(200, 200, 90, [layer([drop], { x: 100, y: 170 }), layer([g], { x: 100, y: 175 })]);
+  }
+  function spinner(color = '#0E4D64') {
+    const arc = gr([{ ty: 'el', p: st([0, 0]), s: st([80, 80]) }, { ty: 'tm', s: kf([[0, 0], [30, 60]]), e: kf([[0, 20], [30, 95]]), o: st(0), m: 1 }, stroke(color, 9), tr({ r: kf([[0, 0], [30, 360]], lin) })]);
+    return comp(120, 120, 30, [layer([arc], { x: 60, y: 60 })]);
+  }
+  const DATA = { rings, check, waves, leaf, spinner };
+  const live = new Map();
+  function mount(el, name, opts = {}) {
+    if (!el) return null;
+    if (live.has(el)) { try { live.get(el).destroy(); } catch (e) {} live.delete(el); }
+    el.innerHTML = '';
+    if (!window.lottie) { el.innerHTML = fallback(name); return null; }
+    const a = lottie.loadAnimation({ container: el, renderer: 'svg', loop: opts.loop ?? true, autoplay: opts.autoplay ?? true, animationData: DATA[name](...(opts.args || [])), rendererSettings: { preserveAspectRatio: opts.par || 'xMidYMid meet' } });
+    live.set(el, a); return a;
+  }
+  function fallback(name) {
+    if (name === 'check') return `<div style="width:100%;height:100%;display:grid;place-items:center"><div style="width:60%;aspect-ratio:1;border-radius:50%;background:var(--leaf);display:grid;place-items:center;animation:rise .5s var(--spring)">${ico('check', 'width:55%;height:55%;color:#fff;stroke-width:3')}</div></div>`;
+    if (name === 'leaf') return `<div style="width:100%;height:100%;display:grid;place-items:center;color:var(--leaf-2)">${ico('leaf', 'width:60%;height:60%')}</div>`;
+    return '';
+  }
+  return { mount, live };
+})();
+
+/* ================= ALMACENAMIENTO ================= */
+const LS = { rec: 'ribera_records', draft: 'ribera_draft', set: 'ribera_settings', seq: 'ribera_seq' };
+const Store = {
+  get settings() { return JSON.parse(localStorage.getItem(LS.set) || '{}'); },
+  set settings(v) { localStorage.setItem(LS.set, JSON.stringify(v)); },
+  records() { return JSON.parse(localStorage.getItem(LS.rec) || '[]'); },
+  saveRecords(a) { localStorage.setItem(LS.rec, JSON.stringify(a)); refreshBadges(); },
+  upsert(r) { const a = Store.records(); const i = a.findIndex((x) => x.id === r.id); if (i >= 0) a[i] = r; else a.unshift(r); Store.saveRecords(a); },
+  remove(id) { Store.saveRecords(Store.records().filter((x) => x.id !== id)); },
+  draft() { return JSON.parse(localStorage.getItem(LS.draft) || 'null'); },
+  saveDraft(d) { if (d) localStorage.setItem(LS.draft, JSON.stringify(d)); else localStorage.removeItem(LS.draft); },
+  nextNum(prefix) { const s = JSON.parse(localStorage.getItem(LS.seq) || '{}'); s[prefix] = (s[prefix] || 0) + 1; localStorage.setItem(LS.seq, JSON.stringify(s)); return s[prefix]; }
+};
+const DB = (() => {
+  let dbp;
+  const open = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open('ribera', 1); r.onupgradeneeded = () => { const s = r.result.createObjectStore('media', { keyPath: 'id' }); s.createIndex('rec', 'recordId'); }; r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const tx = async (mode, fn) => { const db = await open(); return new Promise((res, rej) => { const t = db.transaction('media', mode); const s = t.objectStore('media'); const out = fn(s); t.oncomplete = () => res(out && out.result !== undefined ? out.result : out); t.onerror = () => rej(t.error); }); };
+  return {
+    put: (m) => tx('readwrite', (s) => s.put(m)),
+    get: (id) => tx('readonly', (s) => s.get(id)),
+    del: (id) => tx('readwrite', (s) => s.delete(id)),
+    byRecord: (rid) => tx('readonly', (s) => s.index('rec').getAll(rid)),
+    all: () => tx('readonly', (s) => s.getAll()),
+    clear: () => tx('readwrite', (s) => s.clear())
+  };
+})();
+
+/* ================= UI BÁSICA ================= */
+function toast(msg, icon = 'check') { const t = $('#toast'); t.innerHTML = ico(icon) + esc(msg); t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600); }
+function modal({ title, text, ok = 'Aceptar', cancel, danger, anim }) {
+  return new Promise((res) => {
+    const m = $('#modal');
+    m.innerHTML = `${anim ? '<div class="anim" id="mAnim"></div>' : ''}<h3>${esc(title)}</h3><p>${text}</p><div class="row" style="justify-content:flex-end;flex-wrap:wrap">${cancel ? `<button class="btn btn-g" data-r="0">${esc(cancel)}</button>` : ''}<button class="btn ${danger ? 'btn-d' : 'btn-p'}" data-r="1">${esc(ok)}</button></div>`;
+    if (anim) LOT.mount($('#mAnim'), anim, { loop: anim !== 'check' });
+    $('#scrim').classList.add('show'); m.classList.add('show');
+    const close = (v) => { m.classList.remove('show'); if (!$('#sheet').classList.contains('show')) $('#scrim').classList.remove('show'); m.onclick = null; res(v); };
+    m.onclick = (e) => { const b = e.target.closest('[data-r]'); if (b) close(b.dataset.r === '1'); };
+  });
+}
+function openSheet(html, onOpen) { $('#sheetBody').innerHTML = html; $('#scrim').classList.add('show'); $('#sheet').classList.add('show'); onOpen && onOpen($('#sheetBody')); }
+function closeSheet() { $('#sheet').classList.remove('show'); $('#scrim').classList.remove('show'); }
+$('#scrim').addEventListener('click', () => { if (!$('#modal').classList.contains('show')) closeSheet(); });
+
+let current = 'home';
+const FLOW_SCREENS = ['control', 'consent', 'section', 'close', 'iset', 'icons', 'iguide'];
+function go(name, back = false) {
+  const swap = () => {
+    $$('.screen').forEach((s) => s.classList.remove('active', 'back'));
+    const el = $('#s-' + name); el.classList.add('active'); if (back) el.classList.add('back');
+    current = name; window.scrollTo(0, 0);
+    const inFlow = FLOW_SCREENS.includes(name);
+    $('#tabbar').hidden = inFlow || name === 'done';
+    $('#bnav').hidden = !inFlow;
+    $('#fab').hidden = !(Survey.rec && ['section', 'close'].includes(name) && (Survey.rec.consent.audio || Survey.rec.consent.foto));
+    $('#topProg').hidden = !(['section', 'close', 'consent', 'control'].includes(name));
+    $$('#tabbar button').forEach((b) => b.classList.toggle('on', b.dataset.tab === name));
+    $$('.stagger', el).forEach((s) => [...s.children].forEach((c, i) => c.style.setProperty('--i', i)));
+    if (name === 'home') renderHome();
+    if (name === 'records') renderRecords();
+    if (name === 'progress') renderProgress();
+    if (name === 'settings') renderSettings();
+  };
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(swap); else swap();
+}
+function setProgress(p) { $('#topProg>i').style.width = Math.max(0, Math.min(100, p)) + '%'; }
+function setNav({ back = 'Atrás', next = 'Siguiente', nextIcon = 'right', onBack, onNext, nextClass = 'btn-p' }) {
+  const b = $('#navBack'), n = $('#navNext');
+  b.innerHTML = ico('left') + esc(back); n.innerHTML = esc(next) + ico(nextIcon); n.className = 'btn ' + nextClass;
+  b.onclick = onBack; n.onclick = onNext;
+}
+
+/* red */
+function updateNet() { const on = navigator.onLine; const p = $('#net'); p.classList.toggle('off', !on); p.lastElementChild.textContent = on ? 'En línea' : 'Sin señal'; }
+addEventListener('online', () => { updateNet(); autoSync(); }); addEventListener('offline', updateNet);
+function refreshBadges() { const n = Store.records().filter((r) => !r.sent && r.status !== 'borrador').length; const b = $('#pendBadge'); b.hidden = !n; b.textContent = n; }
+
+/* ================= GPS ================= */
+function getGPS() {
+  return new Promise((res, rej) => {
+    if (!navigator.geolocation) return rej(new Error('Este equipo no tiene GPS disponible'));
+    navigator.geolocation.getCurrentPosition((p) => res({ lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6), acc: Math.round(p.coords.accuracy), ts: new Date().toISOString() }),
+      (e) => rej(new Error({ 1: 'Permiso de ubicación denegado', 2: 'No se pudo obtener la ubicación', 3: 'Tiempo agotado; intente de nuevo' }[e.code] || e.message)), { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+  });
+}
+
+/* ================= GRABADORA ================= */
+const Rec = {
+  mr: null, stream: null, chunks: [], t0: 0, acc: 0, timer: null, raf: null, ctx: null, an: null, ui: null, onSave: null, state: 'idle',
+  pickMime() { for (const m of ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus']) if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m; return ''; },
+  elapsed() { return this.acc + (this.state === 'rec' ? (performance.now() - this.t0) / 1000 : 0); },
+  async start() {
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { pickAudioFile(); return; }
+    try { this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+    catch (e) { toast('No se pudo usar el micrófono: ' + (e.name === 'NotAllowedError' ? 'permiso denegado' : 'requiere https'), 'alert'); return; }
+    const mime = this.pickMime();
+    this.mr = new MediaRecorder(this.stream, mime ? { mimeType: mime, audioBitsPerSecond: 48000 } : undefined);
+    this.chunks = []; this.acc = 0; this.t0 = performance.now(); this.state = 'rec';
+    this.mr.ondataavailable = (e) => e.data.size && this.chunks.push(e.data);
+    this.mr.onstop = () => this.finish();
+    this.mr.start(1000);
+    try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); const src = this.ctx.createMediaStreamSource(this.stream); this.an = this.ctx.createAnalyser(); this.an.fftSize = 512; src.connect(this.an); } catch (e) { this.an = null; }
+    this.timer = setInterval(() => this.paint(), 250); this.draw(); this.paint(); vib(20);
+  },
+  pause() { if (this.state !== 'rec') return; this.mr.pause(); this.acc = this.elapsed(); this.state = 'paused'; this.paint(); },
+  resume() { if (this.state !== 'paused') return; this.mr.resume(); this.t0 = performance.now(); this.state = 'rec'; this.paint(); },
+  stop() { if (!this.mr || this.state === 'idle' || this.state === 'stopping') return Promise.resolve(); this.acc = this.elapsed(); this.state = 'stopping'; this.paint(); return new Promise((res) => { this._done = res; this.mr.stop(); }); },
+  async finish() {
+    const dur = Math.round(this.acc); const type = this.mr.mimeType || 'audio/webm';
+    const blob = new Blob(this.chunks, { type });
+    clearInterval(this.timer); cancelAnimationFrame(this.raf);
+    this.stream.getTracks().forEach((t) => t.stop()); try { this.ctx && this.ctx.close(); } catch (e) {}
+    this.state = 'idle'; this.mr = null; this.paint();
+    try { if (this.onSave && blob.size) await this.onSave(blob, dur, type); } finally { const d = this._done; this._done = null; d && d(); }
+  },
+  paint() {
+    const on = this.state === 'rec' || this.state === 'paused';
+    $('#fab').classList.toggle('live', on);
+    const u = this.ui; if (!u || !document.body.contains(u)) return;
+    u.classList.toggle('on', this.state === 'rec');
+    $('.rec-time', u).textContent = fmtT(this.elapsed());
+    $('.rec-state span', u).textContent = { idle: 'Listo para grabar', rec: 'Grabando', paused: 'En pausa', stopping: 'Guardando…' }[this.state];
+    $('[data-rc=pause]', u).disabled = !on; $('[data-rc=stop]', u).disabled = !on;
+    $('[data-rc=pause]', u).innerHTML = this.state === 'paused' ? ico('play') + 'Seguir' : ico('pause') + 'Pausa';
+    $('.rec-btn button', u).innerHTML = ico(on ? 'stop' : 'mic');
+    const ring = $('.rings', u); if (on && !ring.dataset.on) { LOT.mount(ring, 'rings', { args: ['#F4A259'] }); ring.dataset.on = 1; } else if (!on && ring.dataset.on) { ring.innerHTML = ''; delete ring.dataset.on; }
+  },
+  draw() {
+    cancelAnimationFrame(this.raf);
+    const u = this.ui; const cv = u && $('canvas', u);
+    const loop = () => {
+      if (this.state === 'idle') return;
+      this.raf = requestAnimationFrame(loop);
+      const c = this.ui && $('canvas', this.ui); if (!c) return;
+      const w = c.clientWidth, h = c.clientHeight, dpr = devicePixelRatio || 1;
+      if (c.width !== w * dpr) { c.width = w * dpr; c.height = h * dpr; }
+      const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+      const bars = Math.floor(w / 6); let data = null;
+      if (this.an) { data = new Uint8Array(this.an.frequencyBinCount); this.an.getByteFrequencyData(data); }
+      for (let i = 0; i < bars; i++) {
+        const v = data ? data[Math.floor((i / bars) * data.length * 0.7)] / 255 : 0.1;
+        const bh = Math.max(3, v * h * (this.state === 'paused' ? 0.2 : 1));
+        g.fillStyle = `rgba(244,162,89,${0.35 + v * 0.65})`; g.beginPath(); g.roundRect ? g.roundRect(i * 6, (h - bh) / 2, 3.5, bh, 2) : g.rect(i * 6, (h - bh) / 2, 3.5, bh); g.fill();
+      }
+    };
+    if (cv) loop();
+  },
+  mountUI(container, onSave, sticky) {
+    container.innerHTML = `<div class="rec ${sticky ? 'sticky' : ''}"><div class="rec-main"><div class="rec-btn"><div class="rings"></div><button data-rc="toggle" aria-label="Grabar">${ico('mic')}</button></div><div class="rec-info"><div class="rec-state"><i class="d"></i><span>Listo para grabar</span></div><div class="rec-time">00:00</div></div></div><canvas></canvas><div class="rec-ctl"><button data-rc="pause" disabled>${ico('pause')}Pausa</button><button data-rc="stop" disabled>${ico('stop')}Detener y guardar</button></div></div>`;
+    this.ui = $('.rec', container); this.onSave = onSave;
+    this.ui.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-rc]'); if (!b) return;
+      const a = b.dataset.rc;
+      if (a === 'toggle') { if (this.state === 'idle') this.start(); else this.stop(); }
+      if (a === 'pause') { this.state === 'paused' ? this.resume() : this.pause(); }
+      if (a === 'stop') this.stop();
+    });
+    this.paint(); if (this.state !== 'idle') this.draw();
+  }
+};
+function pickAudioFile() {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'audio/*'; inp.setAttribute('capture', '');
+  inp.onchange = async () => { const f = inp.files[0]; if (f && Rec.onSave) await Rec.onSave(f, 0, f.type || 'audio/mpeg'); };
+  inp.click();
+}
+
+/* ================= CÁMARA ================= */
+const Cam = {
+  stream: null, facing: 'environment', onSave: null,
+  async open(onSave) {
+    this.onSave = onSave;
+    if (!navigator.mediaDevices?.getUserMedia) { $('#filePick').click(); return; }
+    $('#cam').classList.add('show'); this.live();
+    try { await this.startStream(); } catch (e) { this.close(); toast('Cámara no disponible: se abrirá la galería', 'alert'); $('#filePick').click(); }
+  },
+  async startStream() {
+    this.stopStream();
+    this.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: this.facing, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+    $('#camVideo').srcObject = this.stream; await $('#camVideo').play().catch(() => {});
+  },
+  stopStream() { if (this.stream) this.stream.getTracks().forEach((t) => t.stop()); this.stream = null; },
+  live() {
+    $('#camVideo').hidden = false; $('#camPrev').hidden = true;
+    $('#camBar').innerHTML = `<button class="cb" data-cam="close">${ico('x')}</button><button class="shutter" data-cam="shot" aria-label="Tomar foto"></button><button class="cb" data-cam="flip">${ico('refresh')}</button>`;
+  },
+  async shot() {
+    const v = $('#camVideo'); if (!v.videoWidth) return;
+    $('#flash').classList.remove('go'); void $('#flash').offsetWidth; $('#flash').classList.add('go'); vib(30);
+    const blob = await compress(v, v.videoWidth, v.videoHeight);
+    this.blob = blob; $('#camPrev').src = URL.createObjectURL(blob); $('#camPrev').hidden = false; $('#camVideo').hidden = true;
+    $('#camBar').innerHTML = `<button class="btn btn-g" data-cam="retake">${ico('refresh')}Repetir</button><button class="btn btn-p" data-cam="use">${ico('check')}Usar foto</button>`;
+  },
+  async use() { const b = this.blob; this.close(); if (b && this.onSave) await this.onSave(b); },
+  close() { this.stopStream(); $('#cam').classList.remove('show'); }
+};
+$('#cam').addEventListener('click', (e) => { const b = e.target.closest('[data-cam]'); if (!b) return; const a = b.dataset.cam;
+  if (a === 'close') Cam.close(); if (a === 'shot') Cam.shot(); if (a === 'retake') Cam.live();
+  if (a === 'use') Cam.use(); if (a === 'flip') { Cam.facing = Cam.facing === 'environment' ? 'user' : 'environment'; Cam.startStream().catch(() => toast('No hay otra cámara', 'alert')); } });
+$('#filePick').addEventListener('change', async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const img = await new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = URL.createObjectURL(f); });
+  const b = await compress(img, img.naturalWidth, img.naturalHeight); Cam.onSave && Cam.onSave(b); });
+function compress(src, w, h, max = 1600, q = 0.82) {
+  const k = Math.min(1, max / Math.max(w, h)); const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+  c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+  return new Promise((r) => c.toBlob(r, 'image/jpeg', q));
+}
+
+/* ================= ARCHIVOS DEL REGISTRO ================= */
+async function addMedia(rec, kind, blob, extra = {}) {
+  const ext = kind === 'photo' ? 'jpg' : ((blob.type || '').includes('mp4') ? 'm4a' : (blob.type || '').includes('ogg') ? 'ogg' : (blob.type || '').includes('mpeg') ? 'mp3' : 'webm');
+  const n = (rec.media || []).filter((m) => m.kind === kind).length + 1;
+  const m = { id: uid(), recordId: rec.id, kind, mime: blob.type || (kind === 'photo' ? 'image/jpeg' : 'audio/webm'), name: `${rec.code}_${kind === 'photo' ? 'foto' : 'audio'}${pad(n)}.${ext}`, size: blob.size, created: new Date().toISOString(), ...extra };
+  await DB.put({ ...m, blob });
+  rec.media = [...(rec.media || []), m];
+  return m;
+}
+async function renderMedia(container, rec, onChange) {
+  if (!container) return;
+  const items = await DB.byRecord(rec.id);
+  container.innerHTML = items.length ? '' : '<p class="small muted" style="grid-column:1/-1;margin:0">Aún no hay audios ni fotos.</p>';
+  items.sort((a, b) => a.created.localeCompare(b.created)).forEach((m) => {
+    const url = URL.createObjectURL(m.blob); const d = document.createElement('div');
+    if (m.kind === 'photo') { d.className = 'media-item'; d.innerHTML = `<img src="${url}" alt=""><div class="cap">${esc(m.name)}</div><button class="del" title="Eliminar">${ico('trash')}</button>`; }
+    else { d.className = 'media-item audio'; d.innerHTML = `${ico('mic', 'color:var(--river)')}<div style="flex:1;min-width:0"><div class="small" style="font-weight:800">${esc(m.name)} · ${fmtT(m.duration || 0)}${m.qid ? ' · ' + esc(m.qid) : ''}</div><audio controls preload="metadata" src="${url}"></audio></div><button class="del" title="Eliminar">${ico('trash')}</button>`; }
+    $('.del', d).onclick = async () => { if (!(await modal({ title: 'Eliminar archivo', text: 'El archivo se borrará de este equipo.', ok: 'Eliminar', cancel: 'Cancelar', danger: true }))) return;
+      await DB.del(m.id); rec.media = rec.media.filter((x) => x.id !== m.id); onChange && onChange(); renderMedia(container, rec, onChange); };
+    container.appendChild(d);
+  });
+}
+
+/* ================= ENCUESTA ================= */
+const STEPS = ['control', 'consent', ...SURVEY.sections.map((s) => s.id), 'close'];
+const Survey = {
+  rec: null, step: 0,
+  new() {
+    const st = Store.settings; const code = (st.code || 'EQ').toUpperCase();
+    const num = Store.nextNum('ENC-' + code);
+    this.rec = { id: uid(), type: 'encuesta', code: `ENC-${code}-${String(num).padStart(3, '0')}`, status: 'borrador', created: new Date().toISOString(), startedAt: new Date().toISOString(),
+      enc: { nombre: st.enc || '', codigo: code, supervisor: st.sup || '' }, control: { dist: null, barrio: '', zona: null, gps: null },
+      consent: { participa: null, audio: false, foto: false }, answers: {}, obs: '', media: [], sent: false, version: SURVEY.id + '-v1' };
+    this.step = 0; this.save(); this.show();
+  },
+  resume(d) { this.rec = d.rec; this.step = d.step; this.show(); },
+  save() { Store.saveDraft({ kind: 'encuesta', rec: this.rec, step: this.step }); },
+  ans(id) { return this.rec.answers[id]; },
+  T(txt) { const d = +(this.rec.answers.A3 || this.rec.control.dist); return d === 3 ? txt.replace(/Iquitos/g, 'Yurimaguas') : txt; },
+  visible(q) { return !q.showIf || q.showIf(this.rec.answers); },
+  show(back = false) {
+    const s = STEPS[this.step];
+    setProgress((this.step / (STEPS.length - 1)) * 100);
+    if (s === 'control') this.renderControl();
+    else if (s === 'consent') this.renderConsent();
+    else if (s === 'close') this.renderClose();
+    else this.renderSection(SURVEY.sections.find((x) => x.id === s));
+    const scr = s === 'control' || s === 'consent' || s === 'close' ? s : 'section';
+    go(scr, back);
+  },
+  back() { if (this.step === 0) { this.exit(); return; } this.step--; this.save(); this.show(true); },
+  async exit() { if (await modal({ title: 'Salir de la encuesta', text: 'La encuesta queda guardada como borrador y puede continuarla desde el inicio.', ok: 'Salir', cancel: 'Seguir aquí' })) { if (Rec.state !== 'idle') Rec.stop(); go('home', true); } },
+  next() {
+    const s = STEPS[this.step];
+    if (s === 'control') { if (!this.validControl()) return; }
+    else if (s === 'consent') return; // lo manejan los botones
+    else if (s === 'close') { this.finish(); return; }
+    else if (!this.validSection(SURVEY.sections.find((x) => x.id === s))) return;
+    this.step++; this.save(); this.show();
+  },
+
+  /* ---- control ---- */
+  renderControl() {
+    const r = this.rec, c = r.control;
+    $('#cNum').textContent = r.code; $('#cEnc').value = r.enc.nombre; $('#cBarrio').value = c.barrio;
+    $('#cEnc').oninput = (e) => { r.enc.nombre = e.target.value; this.save(); };
+    $('#cBarrio').oninput = (e) => { c.barrio = e.target.value; this.save(); };
+    districtPicker($('#cDist'), c.dist, (v) => { c.dist = v; r.answers.A3 = v; this.save(); });
+    segPicker($('#cZona'), c.zona, (v) => { c.zona = v; this.save(); });
+    paintGPS(c.gps);
+    setNav({ back: 'Inicio', onBack: () => this.back(), onNext: () => this.next() });
+  },
+  validControl() {
+    const c = this.rec.control, miss = [];
+    if (!this.rec.enc.nombre.trim()) miss.push('el nombre del encuestador'); if (!c.dist) miss.push('el distrito');
+    if (!c.barrio.trim()) miss.push('el barrio o comunidad'); if (!c.zona) miss.push('la zona');
+    if (miss.length) { modal({ title: 'Faltan datos', text: 'Complete ' + miss.join(', ') + '.', anim: null }); vib([30, 40, 30]); return false; }
+    if (!c.gps) toast('Sin GPS: puede capturarlo después', 'pin');
+    return true;
+  },
+
+  /* ---- consentimiento ---- */
+  renderConsent() {
+    const r = this.rec;
+    $('#consentTxt').textContent = this.T(SURVEY.consent);
+    const paint = () => { $('#tgAudio').classList.toggle('on', r.consent.audio); $('#tgFoto').classList.toggle('on', r.consent.foto); };
+    $$('#s-consent [data-tg]').forEach((t) => (t.onclick = () => { r.consent[t.dataset.tg] = !r.consent[t.dataset.tg]; vib(); paint(); this.save(); }));
+    paint();
+    setNav({ back: 'No acepta', next: 'Sí, acepta', nextIcon: 'check', onBack: () => this.reject(), onNext: () => { r.consent.participa = 1; this.step++; this.save(); this.show(); } });
+    $('#navBack').innerHTML = ico('x') + 'No acepta';
+  },
+  async reject() {
+    if (!(await modal({ title: 'Registrar rechazo', text: 'Agradezca y visite la siguiente vivienda. El rechazo se guarda para el control de la muestra.', ok: 'Registrar rechazo', cancel: 'Volver' }))) return;
+    this.rec.consent.participa = 2; this.rec.status = 'rechazo'; this.rec.endedAt = new Date().toISOString();
+    Store.upsert(this.rec); Store.saveDraft(null); this.rec = null; toast('Rechazo registrado', 'flag'); go('home', true); autoSync();
+  },
+
+  /* ---- secciones ---- */
+  renderSection(sec) {
+    const idx = SURVEY.sections.indexOf(sec);
+    $('#secHead').innerHTML = `<div class="sec-head"><div class="sec-letter">${sec.id}</div><div><small>Sección ${idx + 1} de ${SURVEY.sections.length} · <span id="secCount"></span></small><h2>${esc(sec.title)}</h2></div></div>`;
+    const body = $('#secBody'); body.innerHTML = ''; body.className = 'stagger';
+    sec.questions.forEach((q, i) => { const el = this.qCard(q); el.style.setProperty('--i', i); body.appendChild(el); });
+    this.refresh(sec);
+    const last = idx === SURVEY.sections.length - 1;
+    setNav({ onBack: () => this.back(), onNext: () => this.next(), next: last ? 'Ir al cierre' : 'Siguiente' });
+  },
+  qCard(q) {
+    const el = document.createElement('div'); el.className = 'card q'; el.dataset.q = q.id;
+    const a = this.rec.answers;
+    let html = `<div class="q-top"><span class="qcode">${esc(q.label || q.id)}</span><div class="qtext">${esc(this.T(q.text))}</div></div>`;
+    if (q.hint) html += `<div class="qhint">${ico('alert')}<span>${esc(this.T(q.hint))}</span></div>`;
+    if (q.type === 'single' || q.type === 'multi') {
+      const multi = q.type === 'multi'; const val = a[q.id];
+      if (multi) html += `<div class="counter" style="margin-top:10px">${(val || []).length}/${q.max} seleccionadas</div>`;
+      html += '<div class="opts">' + q.options.map((o) => {
+        const on = multi ? (val || []).includes(o.c) : val === o.c;
+        return `<button class="opt ${multi ? 'multi' : ''} ${o.noRead ? 'noread' : ''} ${on ? 'on' : ''}" data-c="${o.c}"><span class="mk"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t">${esc(o.t)}</span>${o.noRead ? '<span class="tag">No leer</span>' : ''}${o.goto ? `<span class="tag goto">→ ${o.goto.length === 1 ? 'Sección ' + o.goto : o.goto}</span>` : ''}<span class="cd">${o.c}</span></button>` +
+          (o.other ? `<input class="inp other ${on ? 'show' : ''}" data-other="${o.c}" placeholder="${esc(o.otherLabel || 'Especifique')}" value="${esc(a[q.id + '_otro'] || '')}">` : '');
+      }).join('') + '</div>';
+    } else if (q.type === 'number') {
+      html += `<div class="num"><button data-step="-1">−</button><input class="inp" type="number" inputmode="numeric" min="${q.min}" max="${q.max}" value="${a[q.id] ?? ''}"><button data-step="1">+</button><span class="u">${esc(q.unit || '')}</span></div>`;
+    } else if (q.type === 'scale') {
+      html += `<div class="scale">${Array.from({ length: q.max - q.min + 1 }, (_, i) => `<button data-v="${i + q.min}" class="${a[q.id] === i + q.min ? 'on' : ''}">${i + q.min}</button>`).join('')}</div><div class="scale-l"><span>${esc(q.minLabel)}</span><span>${esc(q.maxLabel)}</span></div>`;
+    } else if (q.type === 'matrix') {
+      html += `<div class="counter" style="margin-top:10px" data-mxc></div><div class="mx">` + q.rows.map((r) => `<div class="mx-row ${a[q.id + '_' + r.id] != null ? 'done' : ''}" data-row="${r.id}"><div class="rt"><i>${r.id})</i><span>${esc(this.T(r.t))}</span></div><div class="mx-opts">${q.cols.map((c) => `<button data-c="${c.c}" class="${c.c === 88 ? 'ns' : ''} ${a[q.id + '_' + r.id] === c.c ? 'on' : ''}">${esc(c.t)}</button>`).join('')}</div></div>`).join('') + '</div>';
+    }
+    html += `<div class="errmsg">${ico('alert')}<span></span></div>`;
+    el.innerHTML = html;
+    this.bind(el, q);
+    return el;
+  },
+  bind(el, q) {
+    const a = this.rec.answers;
+    if (q.type === 'single' || q.type === 'multi') {
+      $$('.opt', el).forEach((b) => b.addEventListener('click', (e) => {
+        ripple(b, e); vib(8);
+        const c = +b.dataset.c;
+        if (q.type === 'single') { a[q.id] = c; $$('.opt', el).forEach((x) => x.classList.toggle('on', x === b)); }
+        else {
+          let v = a[q.id] || []; if (v.includes(c)) v = v.filter((x) => x !== c); else { if (v.length >= q.max) { toast(`Máximo ${q.max} respuestas`, 'alert'); return; } v = [...v, c]; }
+          a[q.id] = v; b.classList.toggle('on', v.includes(c)); $('.counter', el).textContent = `${v.length}/${q.max} seleccionadas`;
+        }
+        $$('.other', el).forEach((o) => { const on = q.type === 'single' ? a[q.id] === +o.dataset.other : (a[q.id] || []).includes(+o.dataset.other); o.classList.toggle('show', on); if (on) setTimeout(() => o.focus(), 200); });
+        this.changed(q);
+      }));
+      $$('.other', el).forEach((o) => o.addEventListener('input', () => { a[q.id + '_otro'] = o.value; this.save(); }));
+    }
+    if (q.type === 'number') {
+      const inp = $('input', el);
+      const set = (v) => { a[q.id] = v === '' || v == null || isNaN(v) ? undefined : Math.max(q.min, Math.min(q.max, +v)); if (a[q.id] !== undefined) inp.value = a[q.id]; this.changed(q); };
+      inp.addEventListener('input', () => set(inp.value === '' ? '' : +inp.value));
+      $$('[data-step]', el).forEach((b) => b.addEventListener('click', () => { vib(6); set((+inp.value || 0) + +b.dataset.step); b.animate([{ transform: 'scale(.85)' }, { transform: 'scale(1)' }], { duration: 200 }); }));
+    }
+    if (q.type === 'scale') $$('.scale button', el).forEach((b) => b.addEventListener('click', () => { vib(8); a[q.id] = +b.dataset.v; $$('.scale button', el).forEach((x) => x.classList.toggle('on', x === b)); this.changed(q); }));
+    if (q.type === 'matrix') $$('.mx-row', el).forEach((row) => $$('button', row).forEach((b) => b.addEventListener('click', () => {
+      vib(8); a[q.id + '_' + row.dataset.row] = +b.dataset.c; $$('button', row).forEach((x) => x.classList.toggle('on', x === b)); row.classList.add('done'); this.changed(q);
+      const nxt = row.nextElementSibling; if (nxt && !nxt.classList.contains('done')) setTimeout(() => nxt.scrollIntoView({ behavior: 'smooth', block: 'center' }), 180);
+    })));
+  },
+  changed(q) { this.save(); const card = $(`[data-q="${q.id}"]`); card && card.classList.remove('err'); this.refresh(SURVEY.sections.find((s) => s.questions.includes(q))); },
+  answered(q) {
+    const a = this.rec.answers;
+    if (q.type === 'matrix') return q.rows.every((r) => a[q.id + '_' + r.id] != null);
+    if (q.type === 'multi') return (a[q.id] || []).length > 0;
+    return a[q.id] !== undefined && a[q.id] !== null && a[q.id] !== '';
+  },
+  refresh(sec) {
+    if (!sec) return; let vis = 0, done = 0;
+    sec.questions.forEach((q) => {
+      const card = $(`[data-q="${q.id}"]`); if (!card) return;
+      const v = this.visible(q); card.classList.toggle('hid', !v);
+      if (!v) { // limpiar respuestas de preguntas saltadas
+        if (this.rec.answers[q.id] !== undefined) { delete this.rec.answers[q.id]; delete this.rec.answers[q.id + '_otro']; }
+        return;
+      }
+      vis++; const ok = this.answered(q); if (ok) done++; card.classList.toggle('done', ok);
+      if (q.type === 'matrix') { const n = q.rows.filter((r) => this.rec.answers[q.id + '_' + r.id] != null).length; $('[data-mxc]', card).textContent = `${n}/${q.rows.length} filas`; }
+    });
+    const sc = $('#secCount'); if (sc) sc.textContent = `${done}/${vis} respondidas`;
+    const base = (this.step / (STEPS.length - 1)) * 100, span = 100 / (STEPS.length - 1);
+    setProgress(base + (vis ? (done / vis) * span : 0));
+  },
+  validSection(sec) {
+    const a = this.rec.answers; const errs = [];
+    const err = (id, msg) => errs.push([id, msg]);
+    sec.questions.forEach((q) => {
+      if (!this.visible(q)) return;
+      if (!this.answered(q)) return err(q.id, q.type === 'matrix' ? 'Responda todas las filas.' : 'Esta pregunta es obligatoria.');
+      if (q.type === 'single') { const o = q.options.find((x) => x.c === a[q.id]); if (o && o.other && !(a[q.id + '_otro'] || '').trim()) err(q.id, 'Especifique la respuesta «' + o.t + '».'); }
+      if (q.type === 'multi') { const o = q.options.find((x) => x.other && a[q.id].includes(x.c)); if (o && !(a[q.id + '_otro'] || '').trim()) err(q.id, 'Especifique la respuesta «' + o.t + '».'); }
+    });
+    if (sec.id === 'A' && !errs.length) {
+      const n = (k) => +a[k] || 0;
+      if (n('A7_1') + n('A7_2') !== n('A7')) err('A7_2', `Hombres (${n('A7_1')}) + mujeres (${n('A7_2')}) debe ser igual al total del hogar (${n('A7')}).`);
+      if (n('A7_3') + n('A7_4') + n('A7_5') + n('A7_6') !== n('A7')) err('A7_6', `La suma por edades (${n('A7_3') + n('A7_4') + n('A7_5') + n('A7_6')}) debe ser igual al total del hogar (${n('A7')}).`);
+    }
+    $$('.q.err').forEach((c) => c.classList.remove('err'));
+    if (errs.length) {
+      errs.forEach(([id, m]) => { const c = $(`[data-q="${id}"]`); if (c) { c.classList.add('err'); $('.errmsg span', c).textContent = m; } });
+      const first = $(`[data-q="${errs[0][0]}"]`); first && first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      vib([30, 40, 30]); toast(`${errs.length} pregunta(s) por revisar`, 'alert'); return false;
+    }
+    if (sec.id === 'A') {
+      if (+a.A1 < 18) { modal({ title: 'Persona menor de 18 años', text: 'Agradezca y pida hablar con otra persona del hogar de 18 años o más. Corrija A1 cuando cambie de informante.', ok: 'Entendido' }); return false; }
+      if (+a.A4 < 1) { this.ineligible(); return false; }
+    }
+    return true;
+  },
+  async ineligible() {
+    if (!(await modal({ title: 'Encuesta no elegible', text: 'La persona vive en su barrio o comunidad hace menos de un año. La encuesta se cierra y se debe visitar otra vivienda.', ok: 'Cerrar encuesta', cancel: 'Corregir A4', danger: true }))) return;
+    this.rec.status = 'no_elegible'; this.rec.endedAt = new Date().toISOString(); Store.upsert(this.rec); Store.saveDraft(null); this.rec = null;
+    toast('Registrada como no elegible', 'flag'); go('home', true);
+  },
+
+  /* ---- cierre ---- */
+  renderClose() {
+    const r = this.rec; const mins = Math.round((Date.now() - new Date(r.startedAt)) / 60000);
+    $('#closeStats').innerHTML = `<div class="stat"><b>${mins}</b><span>min</span></div><div class="stat"><b>${Object.keys(r.answers).length}</b><span>respuestas</span></div><div class="stat"><b>${(r.media || []).length}</b><span>archivos</span></div>`;
+    $('#closeObs').value = r.obs || ''; $('#closeObs').oninput = (e) => { r.obs = e.target.value; this.save(); };
+    $('#closePhoto').disabled = !r.consent.foto; $('[data-act=openDock]', $('#s-close')).disabled = !r.consent.audio;
+    renderMedia($('#closeMedia'), r, () => { this.save(); this.renderClose(); });
+    setNav({ onBack: () => this.back(), onNext: () => this.finish(), next: 'Guardar encuesta', nextIcon: 'check' });
+  },
+  async finish() {
+    if (Rec.state !== 'idle') { toast('Detenga la grabación antes de guardar', 'alert'); return; }
+    const r = this.rec; r.status = 'completa'; r.endedAt = new Date().toISOString(); r.durationMin = Math.round((new Date(r.endedAt) - new Date(r.startedAt)) / 6000) / 10;
+    if (!r.control.gps) { try { r.control.gps = await getGPS(); } catch (e) {} }
+    Store.upsert(r); Store.saveDraft(null); this.rec = null;
+    done('¡Encuesta guardada!', `${r.code} · ${distName(r.answers.A3)} · ${r.durationMin} min`, () => Survey.new());
+    autoSync();
+  }
+};
+function ripple(b, e) { const r = b.getBoundingClientRect(); const s = document.createElement('span'); s.className = 'rip'; const d = Math.max(r.width, r.height); s.style.cssText = `width:${d}px;height:${d}px;left:${(e.clientX || r.left + r.width / 2) - r.left - d / 2}px;top:${(e.clientY || r.top + r.height / 2) - r.top - d / 2}px`; b.appendChild(s); setTimeout(() => s.remove(), 600); }
+function districtPicker(el, val, cb) {
+  el.innerHTML = DIST.map((d) => `<button data-v="${d.c}" class="${+val === d.c ? 'on' : ''}">${esc(d.t)}<small>${esc(d.group)}</small></button>`).join('');
+  $$('button', el).forEach((b) => (b.onclick = () => { vib(8); $$('button', el).forEach((x) => x.classList.toggle('on', x === b)); cb(+b.dataset.v); }));
+}
+function segPicker(el, val, cb) { $$('button', el).forEach((b) => { b.classList.toggle('on', +b.dataset.v === +val); b.onclick = () => { vib(6); $$('button', el).forEach((x) => x.classList.toggle('on', x === b)); cb(+b.dataset.v); }; }); }
+function paintGPS(g) {
+  const box = $('#cGps'); box.classList.toggle('ok', !!g);
+  $('#gpsTxt').textContent = g ? `${g.lat}, ${g.lng}` : 'Sin ubicación';
+  $('#gpsSub').textContent = g ? `Precisión ±${g.acc} m · ${fmtDT(g.ts)}` : 'Toque para capturar el GPS';
+}
+
+/* hoja de audio y foto (encuesta) */
+function openDock() {
+  const r = Survey.rec || Interview.rec; if (!r) return;
+  const qid = Survey.rec ? ({ control: 'control', consent: 'consentimiento', close: 'cierre' }[STEPS[Survey.step]] || 'Sección ' + STEPS[Survey.step]) : '';
+  openSheet(`<h3 style="font-family:var(--f-d);margin:0 0 4px">Audio y fotos</h3><p class="small muted" style="margin:0 0 12px">${esc(r.code)} · ${r.consent.audio ? 'audio autorizado' : 'audio NO autorizado'} · ${r.consent.foto ? 'fotos autorizadas' : 'fotos NO autorizadas'}</p>
+    <div id="dockRec"></div><div class="row" style="margin-top:12px"><button class="btn btn-r btn-block" id="dockPhoto" ${r.consent.foto ? '' : 'disabled'}>${ico('camera')}Tomar foto</button><button class="btn btn-g" id="dockClose">${ico('x')}Cerrar</button></div><div class="media-list" id="dockMedia"></div>`, (b) => {
+    if (r.consent.audio) Rec.mountUI($('#dockRec', b), async (blob, dur, type) => { await addMedia(r, 'audio', blob, { duration: dur, qid }); Survey.save(); toast('Audio guardado', 'mic'); renderMedia($('#dockMedia'), r, () => Survey.save()); });
+    else $('#dockRec', b).innerHTML = `<div class="banner" style="margin:0"><div class="ic">${ico('alert')}</div><div><b>Audio no autorizado</b><span class="small">La persona no autorizó la grabación.</span></div></div>`;
+    $('#dockPhoto', b).onclick = () => Cam.open(async (blob) => { await addMedia(r, 'photo', blob, { qid }); Survey.save(); toast('Foto guardada', 'camera'); renderMedia($('#dockMedia'), r, () => Survey.save()); if (current === 'close') Survey.renderClose(); });
+    $('#dockClose', b).onclick = () => { closeSheet(); if (current === 'close') Survey.renderClose(); };
+    renderMedia($('#dockMedia', b), r, () => Survey.save());
+  });
+}
+
+/* ================= ENTREVISTA ================= */
+const Interview = {
+  rec: null, step: 0,
+  new() {
+    const st = Store.settings; const code = (st.code || 'EQ').toUpperCase();
+    this.rec = { id: uid(), type: 'entrevista', code: `ENT-${code}-${String(Store.nextNum('ENT-' + code)).padStart(3, '0')}`, status: 'borrador', created: new Date().toISOString(), startedAt: new Date().toISOString(),
+      enc: { nombre: st.enc || '', codigo: code }, actor: null, dist: null, zona: null, inst: '', cargo: '', consent: { participa: false, audio: false, foto: false }, notes: {}, marks: {}, obs: '', media: [], sent: false, version: INTERVIEW.id + '-v1' };
+    this.step = 0; this.save(); this.show();
+  },
+  resume(d) { this.rec = d.rec; this.step = d.step; this.show(); },
+  save() { Store.saveDraft({ kind: 'entrevista', rec: this.rec, step: this.step }); },
+  show(back) { [this.renderSetup, this.renderConsent, this.renderGuide][this.step].call(this); go(['iset', 'icons', 'iguide'][this.step], back); },
+  back() { if (this.step === 0) { Survey.exit.call(this); return; } if (this.step === 2 && Rec.state !== 'idle') { toast('Detenga la grabación primero', 'alert'); return; } this.step--; this.save(); this.show(true); },
+  renderSetup() {
+    const r = this.rec; const icons = { SAL: 'heart', ACS: 'users', LID: 'flag', POB: 'user' };
+    $('#actorList').innerHTML = INTERVIEW.actors.map((a, i) => `<button class="actor ${r.actor === a.id ? 'on' : ''}" data-a="${a.id}" style="--i:${i}"><span class="ic">${ico(icons[a.id])}</span><span><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span></button>`).join('');
+    $$('#actorList .actor').forEach((b) => (b.onclick = () => { vib(8); r.actor = b.dataset.a; $$('#actorList .actor').forEach((x) => x.classList.toggle('on', x === b)); this.save(); }));
+    districtPicker($('#iDist'), r.dist, (v) => { r.dist = v; this.save(); });
+    segPicker($('#iZona'), r.zona, (v) => { r.zona = v; this.save(); });
+    [['#iInst', 'inst'], ['#iCargo', 'cargo']].forEach(([s, k]) => { $(s).value = r[k]; $(s).oninput = (e) => { r[k] = e.target.value; this.save(); }; });
+    $('#iEnc').value = r.enc.nombre; $('#iEnc').oninput = (e) => { r.enc.nombre = e.target.value; this.save(); };
+    setNav({ back: 'Inicio', onBack: () => this.back(), onNext: () => {
+      const miss = []; if (!r.actor) miss.push('el tipo de actor'); if (!r.dist) miss.push('el distrito'); if (!r.zona) miss.push('la zona'); if (!r.enc.nombre.trim()) miss.push('el entrevistador');
+      if (miss.length) { modal({ title: 'Faltan datos', text: 'Indique ' + miss.join(', ') + '.' }); return; }
+      this.step = 1; this.save(); this.show(); } });
+  },
+  renderConsent() {
+    const r = this.rec; const city = r.dist === 3 ? 'Yurimaguas' : 'Iquitos';
+    $('#iConsentTxt').textContent = `Buenos días / buenas tardes. Estamos realizando un estudio para conocer cómo se viven los cambios en el clima en ${city} y sus alrededores, qué se piensa sobre la protección de la selva y qué oportunidades hay para la economía de la zona. Queremos conversar con usted por unos 45 a 60 minutos. Su participación es voluntaria y puede detener la entrevista cuando quiera. No anotaremos su nombre y lo que diga se usará solo para el estudio, de forma confidencial. Si nos autoriza, grabaremos el audio para no perder sus palabras. ¿Está de acuerdo en participar?`;
+    const map = { participa: '#itgP', audio: '#itgA', foto: '#itgF' };
+    const paint = () => Object.entries(map).forEach(([k, s]) => $(s).classList.toggle('on', r.consent[k]));
+    $$('#s-icons [data-itg]').forEach((t) => (t.onclick = () => { const k = t.dataset.itg; r.consent[k] = !r.consent[k]; if (k === 'participa' && !r.consent.participa) { r.consent.audio = false; r.consent.foto = false; } if (k !== 'participa' && r.consent[k]) r.consent.participa = true; vib(); paint(); this.save(); }));
+    paint();
+    setNav({ onBack: () => this.back(), next: 'Iniciar entrevista', onNext: () => { if (!r.consent.participa) { modal({ title: 'Sin consentimiento', text: 'La persona debe aceptar participar para iniciar la entrevista.' }); return; } r.startedAt = new Date().toISOString(); this.step = 2; this.save(); this.show(); } });
+  },
+  blocks() { return INTERVIEW.blocks.filter((b) => b.actors === 'ALL' || b.actors.includes(this.rec.actor)); },
+  renderGuide() {
+    const r = this.rec; const actor = INTERVIEW.actors.find((a) => a.id === r.actor);
+    $('#iGuideTitle').textContent = `${actor.t} · ${distName(r.dist)}`;
+    $('#iPhotoBtn').disabled = !r.consent.foto;
+    if (r.consent.audio) Rec.mountUI($('#iRecWrap'), async (blob, dur, type) => { await addMedia(r, 'audio', blob, { duration: dur }); this.save(); toast('Audio guardado', 'mic'); renderMedia($('#iMedia'), r, () => this.save()); }, true);
+    else $('#iRecWrap').innerHTML = `<div class="banner">${'<div class="ic">' + ico('edit') + '</div>'}<div><b>Sin grabación de audio</b><span class="small">La persona no autorizó el audio: tome notas detalladas en cada pregunta.</span></div></div>`;
+    const wrap = $('#iBlocks'); wrap.innerHTML = '';
+    this.blocks().forEach((b, bi) => {
+      const el = document.createElement('div'); el.className = 'card block' + (bi === 0 ? ' open' : ''); el.style.animation = `rise .5s var(--ease) both ${bi * 60}ms`;
+      el.innerHTML = `<button class="block-h"><span class="n">${bi + 1}</span><b>${esc(b.t)}</b><span class="chip blue" data-bc></span>${ico('right', 'margin-left:4px').replace('class="i"', 'class="i chev"')}</button><div class="block-b"><div>${b.q.map(([n, t]) => `<div class="iq" data-iq="${n}"><div class="qt"><span class="mono">${n}</span><span>${esc(r.dist === 3 ? t.replace(/Iquitos/g, 'Yurimaguas') : t)}</span></div><textarea class="inp" placeholder="Notas: ideas clave, frases textuales…">${esc(r.notes[n] || '')}</textarea><div class="tools"><button class="sbtn" data-mark>${ico('clock')}Marcar tiempo</button><span class="marks">${(r.marks[n] || []).map((m) => `<span class="mark">${ico('flag')}${fmtT(m.t)}${m.a ? ' · A' + m.a : ''}</span>`).join(' ')}</span></div></div>`).join('')}</div></div>`;
+      $('.block-h', el).onclick = () => el.classList.toggle('open');
+      $$('.iq', el).forEach((iq) => {
+        const n = iq.dataset.iq; const ta = $('textarea', iq);
+        const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(320, ta.scrollHeight + 4) + 'px'; };
+        ta.addEventListener('input', () => { r.notes[n] = ta.value; grow(); this.save(); this.count(el, b); });
+        $('[data-mark]', iq).onclick = () => {
+          if (Rec.state === 'idle') { toast('Inicie la grabación para marcar el tiempo', 'alert'); return; }
+          const audioN = (r.media || []).filter((m) => m.kind === 'audio').length + 1;
+          (r.marks[n] = r.marks[n] || []).push({ t: Math.round(Rec.elapsed()), a: audioN }); this.save(); vib(15);
+          $('.marks', iq).innerHTML = r.marks[n].map((m) => `<span class="mark">${ico('flag')}${fmtT(m.t)} · A${m.a}</span>`).join(' ');
+        };
+      });
+      wrap.appendChild(el); this.count(el, b);
+    });
+    $('#iObs').value = r.obs || ''; $('#iObs').oninput = (e) => { r.obs = e.target.value; this.save(); };
+    renderMedia($('#iMedia'), r, () => this.save());
+    setNav({ onBack: () => this.back(), next: 'Finalizar entrevista', nextIcon: 'check', onNext: () => this.finish() });
+  },
+  count(el, b) { const n = b.q.filter(([k]) => (this.rec.notes[k] || '').trim()).length; $('[data-bc]', el).textContent = `${n}/${b.q.length}`; },
+  async finish() {
+    if (Rec.state !== 'idle') { if (!(await modal({ title: 'Grabación en curso', text: 'Se detendrá y guardará el audio antes de finalizar.', ok: 'Detener y finalizar', cancel: 'Seguir' }))) return; await Rec.stop(); }
+    const r = this.rec; const answered = Object.values(r.notes).filter((x) => x.trim()).length; const audios = (r.media || []).filter((m) => m.kind === 'audio').length;
+    if (!answered && !audios && !(await modal({ title: 'Entrevista vacía', text: 'No hay notas ni audios. ¿Guardar de todos modos?', ok: 'Guardar', cancel: 'Volver' }))) return;
+    r.status = 'completa'; r.endedAt = new Date().toISOString(); r.durationMin = Math.round((new Date(r.endedAt) - new Date(r.startedAt)) / 6000) / 10;
+    Store.upsert(r); Store.saveDraft(null); this.rec = null;
+    done('¡Entrevista guardada!', `${r.code} · ${answered} pregunta(s) con notas · ${audios} audio(s)`, () => Interview.new());
+    autoSync();
+  }
+};
+$('#iPhotoBtn').addEventListener('click', (e) => { e.stopPropagation(); const r = Interview.rec; if (!r) return; Cam.open(async (blob) => { await addMedia(r, 'photo', blob); Interview.save(); toast('Foto guardada', 'camera'); renderMedia($('#iMedia'), r, () => Interview.save()); }); });
+$('#closePhoto').addEventListener('click', (e) => { e.stopPropagation(); const r = Survey.rec; if (!r) return; Cam.open(async (blob) => { await addMedia(r, 'photo', blob, { qid: 'cierre' }); Survey.save(); toast('Foto guardada', 'camera'); Survey.renderClose(); }); });
+
+function done(title, sub, again) {
+  $('#doneTitle').textContent = title; $('#doneSub').textContent = sub; $('#doneAgain').onclick = again;
+  go('done'); setTimeout(() => LOT.mount($('#lotCheck'), 'check', { loop: false }), 120); vib([20, 60, 40]);
+}
+
+/* ================= INICIO / REGISTROS / AVANCE / AJUSTES ================= */
+function renderHome() {
+  const d = Store.draft(); const b = $('#draftBanner');
+  if (d) {
+    const where = d.kind === 'encuesta' ? (STEPS[d.step].length === 1 ? 'Sección ' + STEPS[d.step] : { control: 'datos de control', consent: 'consentimiento', close: 'cierre' }[STEPS[d.step]]) : ['datos', 'consentimiento', 'guía'][d.step];
+    b.innerHTML = `<div class="banner"><div class="ic">${ico('edit')}</div><div style="flex:1"><b>Tiene un registro sin terminar</b><span class="small">${esc(d.rec.code)} · ${esc(where)}</span></div><button class="btn btn-p" data-act="resume" style="padding:10px 14px">Continuar</button><button class="icon-btn" style="background:var(--sand-2);color:var(--err)" data-act="discard">${ico('trash')}</button></div>`;
+  } else b.innerHTML = '';
+  const recs = Store.records().filter((r) => r.type === 'encuesta' && r.status === 'completa');
+  $('#homeProgress').innerHTML = DIST.map((x) => { const n = recs.filter((r) => +r.answers.A3 === x.c).length; const p = Math.round((n / x.n) * 100);
+    return `<div style="margin-bottom:12px"><div class="row" style="justify-content:space-between;font-size:.86rem"><b>${esc(x.t)} <span class="muted small">· ${esc(x.group)}</span></b><span class="mono">${n}/${x.n}</span></div><div class="meter ${x.c === 3 ? 'alt' : ''}" style="margin-top:6px"><i data-w="${Math.min(100, p)}"></i></div></div>`; }).join('') +
+    `<div class="row" style="justify-content:space-between"><span class="small muted">Entrevistas</span><span class="mono small">${Store.records().filter((r) => r.type === 'entrevista' && r.status === 'completa').length}/24</span></div>`;
+  requestAnimationFrame(() => $$('#homeProgress .meter>i').forEach((i) => (i.style.width = i.dataset.w + '%')));
+  LOT.mount($('#lotWaves'), 'waves', { par: 'none' }); LOT.mount($('#lotLeaf'), 'leaf');
+}
+let recFilter = 'all';
+async function renderRecords() {
+  $$('#recFilter button').forEach((b) => (b.onclick = () => { recFilter = b.dataset.v; $$('#recFilter button').forEach((x) => x.classList.toggle('on', x === b)); renderRecords(); }));
+  let recs = Store.records();
+  if (recFilter === 'pend') recs = recs.filter((r) => !r.sent); else if (recFilter !== 'all') recs = recs.filter((r) => r.type === recFilter);
+  const L = $('#recList');
+  if (!recs.length) { L.innerHTML = `<div class="empty"><div class="anim" id="lotEmpty"></div><p>No hay registros todavía.</p></div>`; LOT.mount($('#lotEmpty'), 'leaf'); return; }
+  const st = { completa: ['ok', 'Completa'], rechazo: ['warn', 'Rechazo'], no_elegible: ['warn', 'No elegible'] };
+  L.innerHTML = '<div class="stagger">' + recs.map((r, i) => {
+    const isE = r.type === 'encuesta'; const [cls, lbl] = st[r.status] || ['', r.status];
+    const dist = isE ? distName(r.answers.A3 || r.control.dist) : distName(r.dist);
+    const who = isE ? (r.control.barrio || '') : (INTERVIEW.actors.find((a) => a.id === r.actor) || {}).t;
+    return `<div class="card" style="--i:${i}"><div class="rec-card"><div class="ic" style="background:${isE ? 'linear-gradient(135deg,var(--achiote),var(--mango))' : 'linear-gradient(135deg,var(--river-2),var(--river))'}">${ico(isE ? 'clipboard' : 'mic')}</div><div class="meta"><b>${esc(r.code)}</b><span>${fmtDT(r.created)} · ${esc(dist)} · ${esc(who || '')}</span></div><div style="text-align:right"><span class="chip ${cls}">${lbl}</span><div class="small" style="margin-top:4px;color:${r.sent ? 'var(--ok)' : 'var(--ink-3)'};font-weight:700">${r.sent ? 'Enviado' : 'Pendiente'} · ${(r.media || []).length} arch.</div></div></div>
+      <div class="row" style="margin-top:12px;justify-content:flex-end;gap:6px"><button class="sbtn" data-view="${r.id}">${ico('eye')}Ver</button><button class="sbtn" data-del="${r.id}" style="color:var(--err)">${ico('trash')}</button></div></div>`;
+  }).join('') + '</div>';
+  $$('[data-view]', L).forEach((b) => (b.onclick = () => viewRecord(b.dataset.view)));
+  $$('[data-del]', L).forEach((b) => (b.onclick = async () => {
+    if (!(await modal({ title: 'Eliminar registro', text: 'Se borrarán el registro y sus archivos de este equipo. Esta acción no se puede deshacer.', ok: 'Eliminar', cancel: 'Cancelar', danger: true }))) return;
+    const r = Store.records().find((x) => x.id === b.dataset.del); for (const m of r.media || []) await DB.del(m.id); Store.remove(r.id); renderRecords(); toast('Registro eliminado', 'trash');
+  }));
+}
+function viewRecord(id) {
+  const r = Store.records().find((x) => x.id === id); const flat = r.type === 'encuesta' ? flatSurvey(r) : flatInterview(r);
+  openSheet(`<h3 style="font-family:var(--f-d);margin:0">${esc(r.code)}</h3><p class="small muted">${fmtDT(r.created)} · ${r.status}</p><div class="kv">${Object.entries(flat).filter(([, v]) => v !== '' && v != null).map(([k, v]) => `<b>${esc(k)}</b><span>${esc(v)}</span>`).join('')}</div><div class="media-list" id="viewMedia"></div><button class="btn btn-g btn-block" style="margin-top:14px" onclick="closeSheet()">Cerrar</button>`,
+    () => renderMedia($('#viewMedia'), r, () => Store.upsert(r)));
+}
+function renderProgress() {
+  const all = Store.records(); const S = all.filter((r) => r.type === 'encuesta'); const C = S.filter((r) => r.status === 'completa'); const I = all.filter((r) => r.type === 'entrevista' && r.status === 'completa');
+  const avg = C.length ? (C.reduce((a, r) => a + (r.durationMin || 0), 0) / C.length).toFixed(1) : '—';
+  const total = DIST.reduce((a, d) => a + d.n, 0);
+  let h = `<div class="stats stagger"><div class="stat" style="--i:0"><b>${C.length}</b><span>de ${total} encuestas</span></div><div class="stat" style="--i:1"><b>${S.filter((r) => r.status === 'rechazo').length}</b><span>rechazos</span></div><div class="stat" style="--i:2"><b>${avg}</b><span>min promedio</span></div></div>`;
+  h += `<div class="card"><b>Encuestas por distrito y zona</b><table class="tbl" style="margin-top:10px"><tr><th>Distrito</th><th>Urbana</th><th>Rural</th><th>Periurb.</th><th>Total</th><th>Meta</th></tr>${DIST.map((d) => { const x = C.filter((r) => +r.answers.A3 === d.c); return `<tr><td>${esc(d.t)}</td>${[1, 2, 3].map((z) => `<td>${x.filter((r) => +r.control.zona === z).length}</td>`).join('')}<td><b>${x.length}</b></td><td>${d.n}</td></tr>`; }).join('')}</table>`;
+  h += DIST.map((d) => { const n = C.filter((r) => +r.answers.A3 === d.c).length; return `<div style="margin-top:12px"><div class="row small" style="justify-content:space-between"><b>${esc(d.t)}</b><span class="mono">${Math.round((n / d.n) * 100)} %</span></div><div class="meter ${d.c === 3 ? 'alt' : ''}" style="margin-top:5px"><i data-w="${Math.min(100, (n / d.n) * 100)}"></i></div></div>`; }).join('') + '</div>';
+  const per = TARGETS.interviewsPerDistrict;
+  h += `<div class="card"><b>Entrevistas por actor y distrito</b><table class="tbl" style="margin-top:10px"><tr><th>Actor</th>${DIST.map((d) => `<th>${esc({ 1: 'Belén', 2: 'S. J. Bautista', 3: 'Yurimaguas' }[d.c])}</th>`).join('')}</tr>${INTERVIEW.actors.map((a) => `<tr><td>${esc(a.t)}</td>${DIST.map((d) => { const n = I.filter((r) => r.actor === a.id && +r.dist === d.c).length; const m = per[a.id]; return `<td><span class="chip ${m ? (n >= m ? 'ok' : 'warn') : 'blue'}" style="padding:3px 8px">${n}${m ? '/' + m : ''}</span></td>`; }).join('')}</tr>`).join('')}</table></div>`;
+  const byEnc = {}; C.forEach((r) => (byEnc[r.enc.nombre || '—'] = (byEnc[r.enc.nombre || '—'] || 0) + 1));
+  h += `<div class="card"><b>Encuestas por encuestador</b><table class="tbl" style="margin-top:10px"><tr><th>Encuestador</th><th>Encuestas</th></tr>${Object.entries(byEnc).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join('') || '<tr><td colspan="2" class="muted">Sin datos</td></tr>'}</table></div>`;
+  $('#progBody').innerHTML = h; requestAnimationFrame(() => $$('#progBody .meter>i').forEach((i) => (i.style.width = i.dataset.w + '%')));
+}
+async function renderSettings() {
+  const s = Store.settings; $('#stEnc').value = s.enc || ''; $('#stCode').value = s.code || ''; $('#stSup').value = s.sup || ''; $('#stUrl').value = s.url || ''; $('#stKey').value = s.key || '';
+  let txt = `${Store.records().length} registros en este equipo.`;
+  if (navigator.storage?.estimate) { const e = await navigator.storage.estimate(); txt += ` Espacio usado: ${(e.usage / 1048576).toFixed(1)} MB de ${(e.quota / 1048576 / 1024).toFixed(1)} GB disponibles.`; }
+  $('#stStorage').textContent = txt;
+}
+
+/* ================= EXPORTACIÓN ================= */
+function flatSurvey(r) {
+  const a = r.answers; const o = { id: r.id, codigo: r.code, estado: r.status, version: r.version, encuestador: r.enc.nombre, equipo: r.enc.codigo, supervisor: r.enc.supervisor || '', fecha_inicio: r.startedAt, fecha_fin: r.endedAt || '', duracion_min: r.durationMin ?? '',
+    distrito_control: r.control.dist ?? '', barrio: r.control.barrio, zona: r.control.zona ?? '', gps_lat: r.control.gps?.lat ?? '', gps_lng: r.control.gps?.lng ?? '', gps_precision_m: r.control.gps?.acc ?? '',
+    consentimiento: r.consent.participa ?? '', autoriza_audio: r.consent.audio ? 1 : 0, autoriza_foto: r.consent.foto ? 1 : 0 };
+  SURVEY.sections.forEach((s) => s.questions.forEach((q) => {
+    if (q.type === 'matrix') q.rows.forEach((row) => (o[`${q.id}_${row.id}`] = a[`${q.id}_${row.id}`] ?? ''));
+    else if (q.type === 'multi') { q.options.forEach((op) => (o[`${q.id}_${op.c}`] = a[q.id] ? (a[q.id].includes(op.c) ? 1 : 0) : '')); if (q.options.some((x) => x.other)) o[q.id + '_otro'] = a[q.id + '_otro'] || ''; }
+    else { o[q.id] = a[q.id] ?? ''; if (q.options && q.options.some((x) => x.other)) o[q.id + '_otro'] = a[q.id + '_otro'] || ''; }
+  }));
+  o.observaciones = r.obs || ''; o.archivos = (r.media || []).map((m) => m.name).join(' | ');
+  return o;
+}
+function flatInterview(r) {
+  const o = { id: r.id, codigo: r.code, estado: r.status, version: r.version, entrevistador: r.enc.nombre, equipo: r.enc.codigo, fecha_inicio: r.startedAt, fecha_fin: r.endedAt || '', duracion_min: r.durationMin ?? '',
+    tipo_actor: r.actor, distrito: r.dist, zona: r.zona, institucion: r.inst, cargo: r.cargo, acepta: r.consent.participa ? 1 : 0, autoriza_audio: r.consent.audio ? 1 : 0, autoriza_foto: r.consent.foto ? 1 : 0 };
+  INTERVIEW.blocks.forEach((b) => b.q.forEach(([n]) => { o['p' + n] = r.notes[n] || ''; o['t' + n] = (r.marks[n] || []).map((m) => `A${m.a}@${fmtT(m.t)}`).join(' '); }));
+  o.observaciones = r.obs || ''; o.archivos = (r.media || []).map((m) => m.name).join(' | ');
+  return o;
+}
+function toCSV(rows) {
+  if (!rows.length) return '';
+  const keys = Object.keys(rows[0]); const q = (v) => { const s = String(v ?? ''); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  return '﻿' + [keys.join(','), ...rows.map((r) => keys.map((k) => q(r[k])).join(','))].join('\r\n');
+}
+function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+const stamp = () => { const d = new Date(); return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}`; };
+function exportCSV(type) {
+  const recs = Store.records().filter((r) => r.type === type); if (!recs.length) { toast('No hay registros de ese tipo', 'alert'); return; }
+  download(new Blob([toCSV(recs.map(type === 'encuesta' ? flatSurvey : flatInterview))], { type: 'text/csv;charset=utf-8' }), `${type === 'encuesta' ? 'encuestas' : 'entrevistas'}_${stamp()}.csv`);
+  toast('CSV descargado', 'download');
+}
+async function exportZIP() {
+  if (!window.JSZip) { toast('El compresor necesita conexión la primera vez; descargue los CSV', 'alert'); return; }
+  const recs = Store.records(); if (!recs.length) { toast('No hay registros', 'alert'); return; }
+  toast('Preparando ZIP…', 'archive');
+  const z = new JSZip();
+  const S = recs.filter((r) => r.type === 'encuesta'), I = recs.filter((r) => r.type === 'entrevista');
+  if (S.length) z.file('encuestas.csv', toCSV(S.map(flatSurvey))); if (I.length) z.file('entrevistas.csv', toCSV(I.map(flatInterview)));
+  z.file('registros.json', JSON.stringify(recs, null, 1));
+  for (const m of await DB.all()) { const r = recs.find((x) => x.id === m.recordId); if (r) z.file(`archivos/${r.code}/${m.name}`, m.blob); }
+  const blob = await z.generateAsync({ type: 'blob', compression: 'STORE' });
+  download(blob, `ribera_${(Store.settings.code || 'EQ').toUpperCase()}_${stamp()}.zip`); toast('ZIP descargado', 'download');
+}
+
+/* ================= ENVÍO A GOOGLE SHEETS (Apps Script) ================= */
+let syncing = false;
+const b64 = (blob) => new Promise((r) => { const f = new FileReader(); f.onload = () => r(String(f.result).split(',')[1]); f.readAsDataURL(blob); });
+async function post(body) {
+  const s = Store.settings; if (!s.url) throw new Error('Configure la URL de Apps Script en Ajustes');
+  const res = await fetch(s.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: s.key || '', ...body }) });
+  const j = await res.json().catch(() => ({})); if (!j.ok) throw new Error(j.error || 'Respuesta no válida del servidor'); return j;
+}
+async function sync(manual) {
+  if (syncing) return; if (!navigator.onLine) { manual && toast('Sin señal: se enviará al recuperar conexión', 'wifioff'); return; }
+  if (!Store.settings.url) { manual && modal({ title: 'Envío no configurado', text: 'Ingrese en Ajustes la URL de la aplicación web de Apps Script y la clave. Mientras tanto, puede exportar los CSV y el ZIP desde Registros.' }); return; }
+  const pend = Store.records().filter((r) => !r.sent); if (!pend.length) { manual && toast('No hay pendientes', 'check'); return; }
+  syncing = true; const btn = $('#syncBtn'); btn.firstElementChild.classList.add('spin'); let ok = 0;
+  try {
+    for (const r of pend) {
+      const flat = r.type === 'encuesta' ? flatSurvey(r) : flatInterview(r);
+      await post({ action: 'saveRecord', sheet: r.type === 'encuesta' ? 'Encuestas' : 'Entrevistas', headers: Object.keys(flat), row: Object.values(flat) });
+      for (const m of r.media || []) { if (m.sent) continue; const full = await DB.get(m.id); if (!full) continue; await post({ action: 'saveMedia', recordCode: r.code, name: m.name, mime: m.mime, data: await b64(full.blob) }); m.sent = true; Store.upsert(r); }
+      r.sent = true; r.sentAt = new Date().toISOString(); Store.upsert(r); ok++;
+    }
+    toast(`${ok} registro(s) enviado(s)`, 'upload');
+  } catch (e) { toast('Envío interrumpido: ' + e.message, 'alert'); }
+  finally { syncing = false; btn.firstElementChild.classList.remove('spin'); refreshBadges(); if (current === 'records') renderRecords(); }
+}
+const autoSync = () => setTimeout(() => sync(false), 800);
+
+/* ================= ACCIONES GLOBALES ================= */
+document.addEventListener('click', async (e) => {
+  const t = e.target.closest('[data-act],[data-tab]'); if (!t) return;
+  if (t.dataset.tab) { go(t.dataset.tab); return; }
+  const a = t.dataset.act;
+  const busy = () => Store.draft() && modal({ title: 'Registro sin terminar', text: 'Primero continúe o descarte el registro pendiente.', ok: 'Entendido' });
+  switch (a) {
+    case 'home': if (!FLOW_SCREENS.includes(current)) go('home', true); break;
+    case 'newSurvey': if (Store.draft()) return busy(); Survey.new(); break;
+    case 'newInterview': if (Store.draft()) return busy(); Interview.new(); break;
+    case 'resume': { const d = Store.draft(); if (d.kind === 'encuesta') Survey.resume(d); else Interview.resume(d); break; }
+    case 'discard': { const d = Store.draft(); if (!(await modal({ title: 'Descartar registro', text: `Se borrará ${esc(d.rec.code)} y sus archivos.`, ok: 'Descartar', cancel: 'Cancelar', danger: true }))) return;
+      for (const m of d.rec.media || []) await DB.del(m.id); Store.saveDraft(null); Survey.rec = null; Interview.rec = null; renderHome(); toast('Registro descartado', 'trash'); break; }
+    case 'gps': { const btn = t; btn.innerHTML = ico('refresh').replace('class="i"', 'class="i spin"'); try { const g = await getGPS(); Survey.rec.control.gps = g; Survey.save(); paintGPS(g); toast(`Ubicación capturada (±${g.acc} m)`, 'pin'); } catch (er) { toast(er.message, 'alert'); } btn.textContent = 'Capturar'; break; }
+    case 'openDock': openDock(); break;
+    case 'csvS': exportCSV('encuesta'); break;
+    case 'csvI': exportCSV('entrevista'); break;
+    case 'zip': exportZIP(); break;
+    case 'sync': sync(true); break;
+    case 'saveSettings': Store.settings = { enc: $('#stEnc').value.trim(), code: $('#stCode').value.trim().toUpperCase().replace(/\s+/g, ''), sup: $('#stSup').value.trim(), url: $('#stUrl').value.trim(), key: $('#stKey').value }; toast('Ajustes guardados'); break;
+    case 'ping': try { await post({ action: 'ping' }); modal({ title: 'Conexión correcta', text: 'La hoja de Google recibe los datos.', anim: 'check' }); } catch (er) { modal({ title: 'Sin conexión con la hoja', text: esc(er.message) }); } break;
+    case 'wipe': if (!(await modal({ title: 'Borrar todo', text: 'Se eliminarán todos los registros, audios y fotos de este equipo. Exporte o envíe antes los datos.', ok: 'Borrar todo', cancel: 'Cancelar', danger: true }))) return;
+      if (!(await modal({ title: '¿Está seguro?', text: `Hay ${Store.records().filter((r) => !r.sent).length} registro(s) sin enviar.`, ok: 'Sí, borrar', cancel: 'No', danger: true }))) return;
+      localStorage.removeItem(LS.rec); localStorage.removeItem(LS.draft); await DB.clear(); refreshBadges(); renderSettings(); toast('Datos borrados', 'trash'); break;
+  }
+});
+addEventListener('beforeunload', (e) => { if (Rec.state !== 'idle') { e.preventDefault(); e.returnValue = ''; } });
+addEventListener('popstate', () => { if (FLOW_SCREENS.includes(current)) { history.pushState(null, ''); $('#navBack').click(); } });
+history.pushState(null, '');
+
+/* ================= ARRANQUE ================= */
+function boot() {
+  updateNet(); refreshBadges(); renderHome();
+  if (!Store.settings.enc) setTimeout(() => modal({ title: 'Bienvenida', text: 'Antes de empezar, registre en <b>Ajustes</b> su nombre y el código de su equipo (sus iniciales). Así cada encuesta tendrá un número único.', ok: 'Ir a Ajustes', anim: 'leaf' }).then(() => go('settings')), 700);
+}
+if (document.readyState === 'complete') boot(); else addEventListener('load', boot);
+</script>
+</body>
+</html>
