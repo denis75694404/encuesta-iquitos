@@ -488,7 +488,7 @@ details.ans summary{cursor:pointer;font-weight:800;color:var(--river)}
       <div class="row wrap-ok" style="margin-top:14px"><button class="btn btn-r" data-act="saveSettings"><svg class="i"><use href="#i-check"/></svg>Guardar</button><button class="btn btn-g" data-act="ping"><svg class="i"><use href="#i-upload"/></svg>Probar conexión</button></div>
     </div>
     <div class="card"><b>Almacenamiento</b><p class="small muted" id="stStorage">—</p><button class="btn btn-d" data-act="wipe"><svg class="i"><use href="#i-trash"/></svg>Borrar todos los datos del equipo</button></div>
-    <p class="small muted" style="text-align:center">Ribera v1.1 · Estudio clima, selva y desarrollo · Iquitos y Yurimaguas 2027</p>
+    <p class="small muted" style="text-align:center">Ribera v1.2 · Estudio clima, selva y desarrollo · Iquitos y Yurimaguas 2027</p>
   </section>
 </main>
 
@@ -1567,7 +1567,7 @@ document.addEventListener('click', async (e) => {
     case 'csvI': exportCSV('entrevista'); break;
     case 'zip': exportZIP(); break;
     case 'sync': sync(true); break;
-    case 'saveSettings': Store.settings = { enc: $('#stEnc').value.trim(), code: $('#stCode').value.trim().toUpperCase().replace(/\s+/g, ''), sup: $('#stSup').value.trim(), url: $('#stUrl').value.trim(), key: $('#stKey').value }; toast('Ajustes guardados'); break;
+    case 'saveSettings': Store.settings = { enc: $('#stEnc').value.trim(), code: $('#stCode').value.trim().toUpperCase().replace(/\s+/g, ''), sup: $('#stSup').value.trim(), url: $('#stUrl').value.trim(), key: $('#stKey').value }; toast('Ajustes guardados'); openPending(); break;
     case 'ping': try { await post({ action: 'ping' }); modal({ title: 'Conexión correcta', text: 'La hoja de Google recibe los datos.', anim: 'check' }); } catch (er) { modal({ title: 'Sin conexión con la hoja', text: esc(er.message) }); } break;
     case 'wipe': if (!(await modal({ title: 'Borrar todo', text: 'Se eliminarán todos los registros, audios y fotos de este equipo. Exporte o envíe antes los datos.', ok: 'Borrar todo', cancel: 'Cancelar', danger: true }))) return;
       if (!(await modal({ title: '¿Está seguro?', text: `Hay ${Store.records().filter((r) => !r.sent).length} registro(s) sin enviar.`, ok: 'Sí, borrar', cancel: 'No', danger: true }))) return;
@@ -1579,8 +1579,18 @@ addEventListener('popstate', () => { if (FLOW_SCREENS.includes(current)) { histo
 history.pushState(null, '');
 
 /* ================= ARRANQUE ================= */
+/* Enlaces directos: …/#encuesta y …/#entrevista abren un registro nuevo */
+const LINKS = { '#encuesta': 'encuesta', '#entrevista': 'entrevista' };
+let pend = LINKS[location.hash] || null;
+function openPending() {
+  if (!pend || !Store.settings.enc) return;
+  const k = pend; pend = null; history.replaceState(null, '', location.pathname + location.search);
+  if (Store.draft()) { modal({ title: 'Registro sin terminar', text: 'Primero continúe o descarte el registro pendiente.', ok: 'Entendido' }); return; }
+  if (k === 'encuesta') Survey.new(); else Interview.new();
+}
+addEventListener('hashchange', () => { if (LINKS[location.hash] && !FLOW_SCREENS.includes(current)) { pend = LINKS[location.hash]; openPending(); } });
 function boot() {
-  updateNet(); refreshBadges(); renderHome();
+  updateNet(); refreshBadges(); renderHome(); openPending();
   if (!Store.settings.enc) setTimeout(() => modal({ title: 'Bienvenida', text: 'Antes de empezar, registre en <b>Ajustes</b> su nombre y el código de su equipo (sus iniciales). Así cada encuesta tendrá un número único.', ok: 'Ir a Ajustes', anim: 'leaf' }).then(() => go('settings')), 700);
 }
 /* Uso sin señal: solo en la versión publicada (https); el service worker guarda la página en el equipo */
