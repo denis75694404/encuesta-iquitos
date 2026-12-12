@@ -68,7 +68,7 @@ svg.i{width:1.2em;height:1.2em;stroke:currentColor;fill:none;stroke-width:2;stro
 .progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mango),var(--achiote));border-radius:4px;transition:width .6s var(--ease)}
 
 /* ---------- screens & transitions ---------- */
-main{padding:18px 0 calc(110px + var(--safe-b))}
+main.wrap{padding-top:18px;padding-bottom:calc(96px + var(--safe-b))}
 .screen{display:none}
 .screen.active{display:block;animation:screenIn .5s var(--ease) both}
 .screen.active.back{animation-name:screenBack}
@@ -200,10 +200,11 @@ textarea.inp{min-height:86px;resize:vertical}
 .bnav .wrap{display:flex;gap:10px;pointer-events:auto}
 .bnav .btn{flex:1;padding:15px}
 .bnav .btn-g{flex:0 0 auto}
-.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + var(--safe-b));z-index:40;display:flex;gap:4px;padding:6px;border-radius:22px;background:rgba(10,46,59,.94);backdrop-filter:blur(10px);box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
-.tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 14px;border-radius:16px;color:rgba(255,255,255,.62);font-size:.68rem;font-weight:800;transition:all .25s var(--ease)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;background:var(--deep);border-top:1px solid rgba(255,255,255,.12);padding-bottom:var(--safe-b)}
+.tabbar button{position:relative;flex:1;max-width:180px;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px;color:rgba(255,255,255,.72);font-size:.75rem;font-weight:800;transition:color .2s var(--ease)}
 .tabbar button svg{width:21px;height:21px}
-.tabbar button.on{background:rgba(255,255,255,.12);color:#fff}
+.tabbar button.on{color:#fff}
+.tabbar button.on::before{content:'';position:absolute;top:-1px;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--mango)}
 .tabbar button.on svg{color:var(--mango)}
 
 /* ---------- recorder ---------- */
@@ -483,12 +484,11 @@ details.ans summary{cursor:pointer;font-weight:800;color:var(--river)}
       <label class="f">Nombre del encuestador o entrevistador</label><input class="inp" id="stEnc">
       <label class="f">Código del equipo (iniciales, sin espacios)</label><input class="inp mono" id="stCode" maxlength="6" placeholder="Ej.: JRP">
       <label class="f">Supervisor(a)</label><input class="inp" id="stSup">
-      <label class="f">URL de la aplicación web (Apps Script)</label><input class="inp mono" id="stUrl" placeholder="https://script.google.com/macros/s/…/exec">
       <label class="f">Clave de envío</label><input class="inp mono" id="stKey" type="password">
       <div class="row wrap-ok" style="margin-top:14px"><button class="btn btn-r" data-act="saveSettings"><svg class="i"><use href="#i-check"/></svg>Guardar</button><button class="btn btn-g" data-act="ping"><svg class="i"><use href="#i-upload"/></svg>Probar conexión</button></div>
     </div>
     <div class="card"><b>Almacenamiento</b><p class="small muted" id="stStorage">—</p><button class="btn btn-d" data-act="wipe"><svg class="i"><use href="#i-trash"/></svg>Borrar todos los datos del equipo</button></div>
-    <p class="small muted" style="text-align:center">Ribera v1.2 · Estudio clima, selva y desarrollo · Iquitos y Yurimaguas 2027</p>
+    <p class="small muted" style="text-align:center">Ribera v1.3 · Estudio clima, selva y desarrollo · Iquitos y Yurimaguas 2027</p>
   </section>
 </main>
 
@@ -1471,7 +1471,7 @@ function renderProgress() {
   $('#progBody').innerHTML = h; requestAnimationFrame(() => $$('#progBody .meter>i').forEach((i) => (i.style.width = i.dataset.w + '%')));
 }
 async function renderSettings() {
-  const s = Store.settings; $('#stEnc').value = s.enc || ''; $('#stCode').value = s.code || ''; $('#stSup').value = s.sup || ''; $('#stUrl').value = s.url || ''; $('#stKey').value = s.key || '';
+  const s = Store.settings; $('#stEnc').value = s.enc || ''; $('#stCode').value = s.code || ''; $('#stSup').value = s.sup || ''; $('#stKey').value = s.key || '';
   let txt = `${Store.records().length} registros en este equipo.`;
   if (navigator.storage?.estimate) { const e = await navigator.storage.estimate(); txt += ` Espacio usado: ${(e.usage / 1048576).toFixed(1)} MB de ${(e.quota / 1048576 / 1024).toFixed(1)} GB disponibles.`; }
   $('#stStorage').textContent = txt;
@@ -1523,16 +1523,17 @@ async function exportZIP() {
 }
 
 /* ================= ENVÍO A GOOGLE SHEETS (Apps Script) ================= */
+const SYNC_URL = ''; // dirección /exec; la clave se escribe en Ajustes
 let syncing = false;
 const b64 = (blob) => new Promise((r) => { const f = new FileReader(); f.onload = () => r(String(f.result).split(',')[1]); f.readAsDataURL(blob); });
 async function post(body) {
-  const s = Store.settings; if (!s.url) throw new Error('Configure la URL de Apps Script en Ajustes');
-  const res = await fetch(s.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: s.key || '', ...body }) });
+  const s = Store.settings; if (!SYNC_URL) throw new Error('El envío todavía no está activado'); if (!s.key) throw new Error('Escriba la clave de envío en Ajustes');
+  const res = await fetch(SYNC_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: s.key || '', ...body }) });
   const j = await res.json().catch(() => ({})); if (!j.ok) throw new Error(j.error || 'Respuesta no válida del servidor'); return j;
 }
 async function sync(manual) {
   if (syncing) return; if (!navigator.onLine) { manual && toast('Sin señal: se enviará al recuperar conexión', 'wifioff'); return; }
-  if (!Store.settings.url) { manual && modal({ title: 'Envío no configurado', text: 'Ingrese en Ajustes la URL de la aplicación web de Apps Script y la clave. Mientras tanto, puede exportar los CSV y el ZIP desde Registros.' }); return; }
+  if (!SYNC_URL || !Store.settings.key) { manual && modal({ title: 'Envío no configurado', text: SYNC_URL ? 'Escriba en Ajustes la clave de envío. Mientras tanto, puede exportar los CSV y el ZIP desde Registros.' : 'El envío a la hoja todavía no está activado. Puede exportar los CSV y el ZIP desde Registros.' }); return; }
   const pend = Store.records().filter((r) => !r.sent); if (!pend.length) { manual && toast('No hay pendientes', 'check'); return; }
   syncing = true; const btn = $('#syncBtn'); btn.firstElementChild.classList.add('spin'); let ok = 0;
   try {
@@ -1567,7 +1568,7 @@ document.addEventListener('click', async (e) => {
     case 'csvI': exportCSV('entrevista'); break;
     case 'zip': exportZIP(); break;
     case 'sync': sync(true); break;
-    case 'saveSettings': Store.settings = { enc: $('#stEnc').value.trim(), code: $('#stCode').value.trim().toUpperCase().replace(/\s+/g, ''), sup: $('#stSup').value.trim(), url: $('#stUrl').value.trim(), key: $('#stKey').value }; toast('Ajustes guardados'); openPending(); break;
+    case 'saveSettings': Store.settings = { enc: $('#stEnc').value.trim(), code: $('#stCode').value.trim().toUpperCase().replace(/\s+/g, ''), sup: $('#stSup').value.trim(), key: $('#stKey').value }; toast('Ajustes guardados'); openPending(); break;
     case 'ping': try { await post({ action: 'ping' }); modal({ title: 'Conexión correcta', text: 'La hoja de Google recibe los datos.', anim: 'check' }); } catch (er) { modal({ title: 'Sin conexión con la hoja', text: esc(er.message) }); } break;
     case 'wipe': if (!(await modal({ title: 'Borrar todo', text: 'Se eliminarán todos los registros, audios y fotos de este equipo. Exporte o envíe antes los datos.', ok: 'Borrar todo', cancel: 'Cancelar', danger: true }))) return;
       if (!(await modal({ title: '¿Está seguro?', text: `Hay ${Store.records().filter((r) => !r.sent).length} registro(s) sin enviar.`, ok: 'Sí, borrar', cancel: 'No', danger: true }))) return;
