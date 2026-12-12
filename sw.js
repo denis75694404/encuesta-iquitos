@@ -1,5 +1,5 @@
 /* Ribera: guarda la página en el equipo para abrirla sin señal. No guarda ni envía respuestas. */
-const CACHE = 'ribera-v2';
+const CACHE = 'ribera-v3';
 const CORE = ['./', 'manifest.webmanifest', 'icon.svg'];
 const FONTS = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap';
 
@@ -25,7 +25,7 @@ self.addEventListener('fetch', (e) => {
   if (q.mode === 'navigate') { // con señal: versión más reciente; con mala señal o sin ella: copia guardada
     e.respondWith((async () => {
       const c = await caches.open(CACHE); const saved = await c.match('./');
-      const net = fetch(q).then(async (r) => { if (r.ok) await c.put('./', r.clone()); return r; });
+      const net = fetch(new Request(q.url, { cache: 'no-cache' })).then(async (r) => { if (r.ok) await c.put('./', r.clone()); return r; });
       if (!saved) return net;
       net.catch(() => {}); e.waitUntil(net.catch(() => {}));
       const slow = new Promise((ok) => setTimeout(() => ok(saved), 4000));

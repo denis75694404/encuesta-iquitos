@@ -488,7 +488,7 @@ details.ans summary{cursor:pointer;font-weight:800;color:var(--river)}
       <div class="row wrap-ok" style="margin-top:14px"><button class="btn btn-r" data-act="saveSettings"><svg class="i"><use href="#i-check"/></svg>Guardar</button><button class="btn btn-g" data-act="ping"><svg class="i"><use href="#i-upload"/></svg>Probar conexión</button></div>
     </div>
     <div class="card"><b>Almacenamiento</b><p class="small muted" id="stStorage">—</p><button class="btn btn-d" data-act="wipe"><svg class="i"><use href="#i-trash"/></svg>Borrar todos los datos del equipo</button></div>
-    <p class="small muted" style="text-align:center">Ribera v1.3 · Estudio clima, selva y desarrollo · Iquitos y Yurimaguas 2027</p>
+    <p class="small muted" style="text-align:center">Ribera v1.4 · Estudio clima, selva y desarrollo · Iquitos y Yurimaguas 2027</p>
   </section>
 </main>
 
@@ -1523,7 +1523,7 @@ async function exportZIP() {
 }
 
 /* ================= ENVÍO A GOOGLE SHEETS (Apps Script) ================= */
-const SYNC_URL = ''; // dirección /exec; la clave se escribe en Ajustes
+const SYNC_URL = 'https://script.google.com/macros/s/AKfycbzatwJ3ppeMmVw4X0XS-5qVA2PhP0o91LtnFlq04LKybxM2AaZOXgnS6fjMDdiLDySvUA/exec'; // dirección /exec; la clave se escribe en Ajustes
 let syncing = false;
 const b64 = (blob) => new Promise((r) => { const f = new FileReader(); f.onload = () => r(String(f.result).split(',')[1]); f.readAsDataURL(blob); });
 async function post(body) {
@@ -1540,7 +1540,7 @@ async function sync(manual) {
     for (const r of pend) {
       const flat = r.type === 'encuesta' ? flatSurvey(r) : flatInterview(r);
       await post({ action: 'saveRecord', sheet: r.type === 'encuesta' ? 'Encuestas' : 'Entrevistas', headers: Object.keys(flat), row: Object.values(flat) });
-      for (const m of r.media || []) { if (m.sent) continue; const full = await DB.get(m.id); if (!full) continue; await post({ action: 'saveMedia', recordCode: r.code, name: m.name, mime: m.mime, data: await b64(full.blob) }); m.sent = true; Store.upsert(r); }
+      for (const m of r.media || []) { if (m.sent) continue; const full = await DB.get(m.id); if (!full) continue; await post({ action: 'saveMedia', recordCode: r.code, recordId: r.id, name: m.name, mime: m.mime, data: await b64(full.blob) }); m.sent = true; Store.upsert(r); }
       r.sent = true; r.sentAt = new Date().toISOString(); Store.upsert(r); ok++;
     }
     toast(`${ok} registro(s) enviado(s)`, 'upload');
