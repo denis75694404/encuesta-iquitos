@@ -358,7 +358,7 @@ details.ans summary{cursor:pointer;font-weight:800;color:var(--river)}
       </button>
       <button class="big-card" style="--i:1" data-act="newInterview">
         <div class="ic" style="background:linear-gradient(135deg,var(--river-2),var(--river))"><svg class="i"><use href="#i-mic"/></svg></div>
-        <h3>Entrevista</h3><p>Personal de salud, agentes comunitarios, líderes y pobladores · 45 a 60 min</p>
+        <h3>Entrevista</h3><p>Personal de salud, agentes comunitarios y líderes · 45 a 60 min</p>
         <span class="go">Comenzar <svg class="i"><use href="#i-right"/></svg></span>
       </button>
     </div>
@@ -722,8 +722,7 @@ details.ans summary{cursor:pointer;font-weight:800;color:var(--river)}
     actors: [
       { id: 'SAL', t: 'Personal de salud', d: 'Jefe(a) o personal del establecimiento de salud (médico, obstetra, enfermero, técnico)' },
       { id: 'ACS', t: 'Agente comunitario de salud', d: 'Agentes comunitarios y promotores de salud del barrio o comunidad' },
-      { id: 'LID', t: 'Líder o autoridad comunal', d: 'Teniente gobernador, apu, presidente de AAHH, junta vecinal u organización de base' },
-      { id: 'POB', t: 'Poblador o pobladora', d: 'Jefe o jefa de familia de la comunidad, con conocimiento del territorio' }
+      { id: 'LID', t: 'Líder o autoridad comunal', d: 'Teniente gobernador, apu, presidente de AAHH, junta vecinal u organización de base' }
     ],
     blocks: [
       { id: 'G1', t: 'La Amazonía y el clima global', actors: 'ALL', q: [
@@ -1348,7 +1347,7 @@ const Interview = {
   show(back) { [this.renderSetup, this.renderConsent, this.renderGuide][this.step].call(this); go(['iset', 'icons', 'iguide'][this.step], back); },
   back() { if (this.step === 0) { Survey.exit.call(this); return; } if (this.step === 2 && Rec.state !== 'idle') { toast('Detenga la grabación primero', 'alert'); return; } this.step--; this.save(); this.show(true); },
   renderSetup() {
-    const r = this.rec; const icons = { SAL: 'heart', ACS: 'users', LID: 'flag', POB: 'user' };
+    const r = this.rec; const icons = { SAL: 'heart', ACS: 'users', LID: 'flag' };
     $('#actorList').innerHTML = INTERVIEW.actors.map((a, i) => `<button class="actor ${r.actor === a.id ? 'on' : ''}" data-a="${a.id}" style="--i:${i}"><span class="ic">${ico(icons[a.id])}</span><span><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span></button>`).join('');
     $$('#actorList .actor').forEach((b) => (b.onclick = () => { vib(8); r.actor = b.dataset.a; $$('#actorList .actor').forEach((x) => x.classList.toggle('on', x === b)); this.save(); }));
     districtPicker($('#iDist'), r.dist, (v) => { r.dist = v; this.save(); });
@@ -1371,7 +1370,7 @@ const Interview = {
   },
   blocks() { return INTERVIEW.blocks.filter((b) => b.actors === 'ALL' || b.actors.includes(this.rec.actor)); },
   renderGuide() {
-    const r = this.rec; const actor = INTERVIEW.actors.find((a) => a.id === r.actor);
+    const r = this.rec; const actor = INTERVIEW.actors.find((a) => a.id === r.actor) || { t: 'Actor no previsto', d: '' };
     $('#iGuideTitle').textContent = `${actor.t} · ${distName(r.dist)}`;
     $('#iPhotoBtn').disabled = !r.consent.foto;
     if (r.consent.audio) Rec.mountUI($('#iRecWrap'), async (blob, dur, type) => { await addMedia(r, 'audio', blob, { duration: dur }); this.save(); toast('Audio guardado', 'mic'); renderMedia($('#iMedia'), r, () => this.save()); }, true);

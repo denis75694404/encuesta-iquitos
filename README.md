@@ -1,6 +1,6 @@
 # Ribera · Encuesta Iquitos y Yurimaguas
 
-Aplicativo web para aplicar la encuesta sobre las afectaciones del cambio climático en Iquitos, San Juan Bautista y Yurimaguas, y las entrevistas a actores clave (establecimientos de salud, agentes comunitarios, líderes y población).
+Aplicativo web para aplicar la encuesta sobre las afectaciones del cambio climático en Iquitos, San Juan Bautista y Yurimaguas, y las entrevistas a actores clave (establecimientos de salud, agentes comunitarios y líderes).
 
 - Abrir: https://denis75694404.github.io/encuesta-iquitos/
 - Encuesta: https://denis75694404.github.io/encuesta-iquitos/#encuesta
