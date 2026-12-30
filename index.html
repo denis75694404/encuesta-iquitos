@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Ribera · Encuesta clima y selva · Iquitos 2027</title>
+<title>Ribera · Encuesta cambio climático y medios de vida · Iquitos 2027</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230E4D64%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22none%22 stroke=%22%23F4A259%22 stroke-width=%224%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -330,7 +330,7 @@ details.ans summary{cursor:pointer;font-weight:800;color:var(--river)}
   <div class="wrap">
     <div class="brand" data-act="home">
       <div class="brand-mark"><span></span></div>
-      <div style="min-width:0"><h1>Ribera</h1><small id="topSub">Clima, selva y desarrollo · Iquitos y Yurimaguas</small></div>
+      <div style="min-width:0"><h1>Ribera</h1><small id="topSub">Cambio climático y medios de vida · Iquitos y Yurimaguas</small></div>
     </div>
     <span class="pill" id="net"><span class="dot"></span><span>En línea</span></span>
     <button class="icon-btn" data-act="sync" title="Enviar pendientes" id="syncBtn"><svg class="i"><use href="#i-upload"/></svg><span class="badge" id="pendBadge" hidden>0</span></button>
@@ -345,7 +345,7 @@ details.ans summary{cursor:pointer;font-weight:800;color:var(--river)}
     <div class="hero">
       <div class="kicker">Investigación · Loreto 2027</div>
       <h2>¿Cómo se vive<br>el clima en la selva?</h2>
-      <p>Encuesta a hogares y entrevistas a actores clave en Belén, San Juan Bautista y Yurimaguas.</p>
+      <p>Encuesta a hogares y entrevistas a actores clave en Iquitos, San Juan Bautista y Yurimaguas.</p>
       <div class="leaf" id="lotLeaf"></div>
       <div class="waves" id="lotWaves"></div>
     </div>
@@ -422,7 +422,7 @@ details.ans summary{cursor:pointer;font-weight:800;color:var(--river)}
     <div class="card">
       <label class="f">Distrito</label><div class="district-cards" id="iDist"></div>
       <label class="f">Zona</label><div class="seg" id="iZona"><button data-v="1">Urbana</button><button data-v="2">Rural</button><button data-v="3">Periurbana</button></div>
-      <label class="f">Institución u organización</label><input class="inp" id="iInst" placeholder="Ej.: Puesto de salud Belén, junta vecinal…">
+      <label class="f">Institución u organización</label><input class="inp" id="iInst" placeholder="Ej.: Puesto de salud, junta vecinal…">
       <label class="f">Cargo o rol</label><input class="inp" id="iCargo" placeholder="Ej.: obstetra, teniente gobernador…">
       <label class="f">Entrevistador(a)</label><input class="inp" id="iEnc">
       <p class="small muted">No registre el nombre de la persona entrevistada.</p>
@@ -488,7 +488,7 @@ details.ans summary{cursor:pointer;font-weight:800;color:var(--river)}
       <div class="row wrap-ok" style="margin-top:14px"><button class="btn btn-r" data-act="saveSettings"><svg class="i"><use href="#i-check"/></svg>Guardar</button><button class="btn btn-g" data-act="ping"><svg class="i"><use href="#i-upload"/></svg>Probar conexión</button></div>
     </div>
     <div class="card"><b>Almacenamiento</b><p class="small muted" id="stStorage">—</p><button class="btn btn-d" data-act="wipe"><svg class="i"><use href="#i-trash"/></svg>Borrar todos los datos del equipo</button></div>
-    <p class="small muted" style="text-align:center">Ribera v1.4 · Estudio clima, selva y desarrollo · Iquitos y Yurimaguas 2027</p>
+    <p class="small muted" style="text-align:center">Ribera v1.4 · Estudio: afectaciones del cambio climático en Iquitos · 2027</p>
   </section>
 </main>
 
@@ -576,16 +576,16 @@ details.ans summary{cursor:pointer;font-weight:800;color:var(--river)}
       'Códigos fijos en toda la encuesta: 88 = No sabe, 99 = No responde.',
       'En las preguntas abiertas, anote la respuesta con las palabras de la persona.'
     ],
-    consent: 'Buenos días / buenas tardes. Estamos haciendo una encuesta para conocer cómo es vivir en Iquitos y sus alrededores, qué piensan las personas sobre la selva y los cambios en el clima, y qué oportunidades ven para la economía de la zona. No hay respuestas buenas ni malas: nos interesa su opinión. Responder es voluntario y toma unos 12 minutos. Sus respuestas son confidenciales: no anotaremos su nombre. Los resultados se presentarán de forma agrupada en informes y artículos académicos, y los datos, sin información que permita identificarle, podrán usarse en otras investigaciones. Registraremos la ubicación de la vivienda solo para verificar el trabajo de campo; no se publicará. Si no quiere responder alguna pregunta, puede pasarla, y puede terminar cuando quiera. ¿Está de acuerdo en responder?',
+    consent: 'Buenos días / buenas tardes. Estamos haciendo una encuesta para conocer cómo es vivir en Iquitos y sus alrededores, cómo afectan los cambios en el clima a las personas y sus medios de vida, qué piensan sobre la selva y qué oportunidades ven para la economía de la zona. No hay respuestas buenas ni malas: nos interesa su opinión. Responder es voluntario y toma unos 12 minutos. Sus respuestas son confidenciales: no anotaremos su nombre. Los resultados se presentarán de forma agrupada en informes y artículos académicos, y los datos, sin información que permita identificarle, podrán usarse en otras investigaciones. Registraremos la ubicación de la vivienda solo para verificar el trabajo de campo; no se publicará. Si no quiere responder alguna pregunta, puede pasarla, y puede terminar cuando quiera. ¿Está de acuerdo en responder?',
     sections: [
       {
         id: 'A', title: 'Datos personales', icon: 'person', questions: [
           { id: 'A1', type: 'number', text: '¿Cuántos años cumplidos tiene?', unit: 'años', min: 0, max: 110,
             hint: 'Si tiene menos de 18 años, agradezca y pida hablar con otra persona del hogar de 18 años o más.' },
-          { id: 'A2', type: 'single', text: 'Sexo', hint: 'Lo registra el encuestador; si tiene dudas, pregunte: «¿Con qué género se identifica?».',
-            options: [{ c: 1, t: 'Mujer' }, { c: 2, t: 'Hombre' }, { c: 3, t: 'Otro', other: true }] },
+          { id: 'A2', type: 'single', text: 'Sexo', hint: 'Lo registra el encuestador.',
+            options: [{ c: 1, t: 'Mujer' }, { c: 2, t: 'Hombre' }] },
           { id: 'A3', type: 'single', text: '¿En qué distrito vive?',
-            options: opts(['Belén', 'San Juan Bautista', 'Yurimaguas']) },
+            options: opts(['Iquitos', 'San Juan Bautista', 'Yurimaguas']) },
           { id: 'A4', type: 'number', text: '¿Cuántos años lleva viviendo en su barrio, asentamiento humano o comunidad?', unit: 'años', min: 0, max: 110,
             hint: 'Si vive aquí desde que nació, anote su edad. Si es menos de un año, anote 0: la encuesta se cierra (mínimo 1 año).' },
           { id: 'A5', type: 'single', text: 'Por sus costumbres y sus antepasados, ¿usted se considera…?', hint: 'Leer las opciones.',
@@ -723,7 +723,7 @@ details.ans summary{cursor:pointer;font-weight:800;color:var(--river)}
       { id: 'SAL', t: 'Personal de salud', d: 'Jefe(a) o personal del establecimiento de salud (médico, obstetra, enfermero, técnico)' },
       { id: 'ACS', t: 'Agente comunitario de salud', d: 'Agentes comunitarios y promotores de salud del barrio o comunidad' },
       { id: 'LID', t: 'Líder o autoridad comunal', d: 'Teniente gobernador, apu, presidente de AAHH, junta vecinal u organización de base' },
-      { id: 'POB', t: 'Poblador o pobladora', d: 'Persona de la comunidad con conocimiento del territorio' }
+      { id: 'POB', t: 'Poblador o pobladora', d: 'Jefe o jefa de familia de la comunidad, con conocimiento del territorio' }
     ],
     blocks: [
       { id: 'G1', t: 'La Amazonía y el clima global', actors: 'ALL', q: [
@@ -769,7 +769,7 @@ details.ans summary{cursor:pointer;font-weight:800;color:var(--river)}
 
   const TARGETS = {
     districts: [
-      { c: 1, t: 'Belén', group: 'Iquitos (estudio)', n: 240 },
+      { c: 1, t: 'Iquitos', group: 'Iquitos (estudio)', n: 240 },
       { c: 2, t: 'San Juan Bautista', group: 'Iquitos (estudio)', n: 240 },
       { c: 3, t: 'Yurimaguas', group: 'Comparación', n: 220 }
     ],
@@ -1465,7 +1465,7 @@ function renderProgress() {
   h += `<div class="card"><b>Encuestas por distrito y zona</b><table class="tbl" style="margin-top:10px"><tr><th>Distrito</th><th>Urbana</th><th>Rural</th><th>Periurb.</th><th>Total</th><th>Meta</th></tr>${DIST.map((d) => { const x = C.filter((r) => +r.answers.A3 === d.c); return `<tr><td>${esc(d.t)}</td>${[1, 2, 3].map((z) => `<td>${x.filter((r) => +r.control.zona === z).length}</td>`).join('')}<td><b>${x.length}</b></td><td>${d.n}</td></tr>`; }).join('')}</table>`;
   h += DIST.map((d) => { const n = C.filter((r) => +r.answers.A3 === d.c).length; return `<div style="margin-top:12px"><div class="row small" style="justify-content:space-between"><b>${esc(d.t)}</b><span class="mono">${Math.round((n / d.n) * 100)} %</span></div><div class="meter ${d.c === 3 ? 'alt' : ''}" style="margin-top:5px"><i data-w="${Math.min(100, (n / d.n) * 100)}"></i></div></div>`; }).join('') + '</div>';
   const per = TARGETS.interviewsPerDistrict;
-  h += `<div class="card"><b>Entrevistas por actor y distrito</b><table class="tbl" style="margin-top:10px"><tr><th>Actor</th>${DIST.map((d) => `<th>${esc({ 1: 'Belén', 2: 'S. J. Bautista', 3: 'Yurimaguas' }[d.c])}</th>`).join('')}</tr>${INTERVIEW.actors.map((a) => `<tr><td>${esc(a.t)}</td>${DIST.map((d) => { const n = I.filter((r) => r.actor === a.id && +r.dist === d.c).length; const m = per[a.id]; return `<td><span class="chip ${m ? (n >= m ? 'ok' : 'warn') : 'blue'}" style="padding:3px 8px">${n}${m ? '/' + m : ''}</span></td>`; }).join('')}</tr>`).join('')}</table></div>`;
+  h += `<div class="card"><b>Entrevistas por actor y distrito</b><table class="tbl" style="margin-top:10px"><tr><th>Actor</th>${DIST.map((d) => `<th>${esc({ 1: 'Iquitos', 2: 'S. J. Bautista', 3: 'Yurimaguas' }[d.c])}</th>`).join('')}</tr>${INTERVIEW.actors.map((a) => `<tr><td>${esc(a.t)}</td>${DIST.map((d) => { const n = I.filter((r) => r.actor === a.id && +r.dist === d.c).length; const m = per[a.id]; return `<td><span class="chip ${m ? (n >= m ? 'ok' : 'warn') : 'blue'}" style="padding:3px 8px">${n}${m ? '/' + m : ''}</span></td>`; }).join('')}</tr>`).join('')}</table></div>`;
   const byEnc = {}; C.forEach((r) => (byEnc[r.enc.nombre || '—'] = (byEnc[r.enc.nombre || '—'] || 0) + 1));
   h += `<div class="card"><b>Encuestas por encuestador</b><table class="tbl" style="margin-top:10px"><tr><th>Encuestador</th><th>Encuestas</th></tr>${Object.entries(byEnc).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join('') || '<tr><td colspan="2" class="muted">Sin datos</td></tr>'}</table></div>`;
   $('#progBody').innerHTML = h; requestAnimationFrame(() => $$('#progBody .meter>i').forEach((i) => (i.style.width = i.dataset.w + '%')));
